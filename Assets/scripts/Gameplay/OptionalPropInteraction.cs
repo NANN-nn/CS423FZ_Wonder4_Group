@@ -204,7 +204,8 @@ public class OptionalPropInteraction : MonoBehaviour, IPlayerInteractable
     {
         foreach (MeshFilter mesh in FindObjectsByType<MeshFilter>(FindObjectsSortMode.None))
         {
-            if (mesh.sharedMesh == null || mesh.GetComponent<OptionalPropInteraction>()) continue;
+            if (mesh.sharedMesh == null || mesh.GetComponent<OptionalPropInteraction>()
+                || mesh.GetComponentInParent<RobotDeskCollection>() != null) continue;
             string name = mesh.sharedMesh.name;
             if (!TryIdentify(name, out PropKind type, out bool drinking)) continue;
             mesh.gameObject.AddComponent<OptionalPropInteraction>().Configure(type, drinking);

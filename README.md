@@ -1,3 +1,47 @@
+# 最终版本协作入口
+
+**请以 `final-delivery-native-ui` 分支作为最终版本，并在此分支上修改中英文。**
+
+本分支对应去掉大部分 AI 图像后的原生 UI 最终版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
+
+## 获取这一版
+
+```bash
+git lfs install
+git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
+cd End-of-Shift-Final
+git lfs pull
+```
+
+已有克隆请先提交自己的修改，再切换到 `final-delivery-native-ui` 并执行 `git pull --ff-only` 与 `git lfs pull`。通过 Unity 6000.4.10f1 打开项目，在 `Assets/Resources/Scenes/first.unity` 进入 Play。
+
+## 修改中英文的位置
+
+| 需要修改的内容 | 文件 |
+| --- | --- |
+| 中文翻译与英文源句对应表 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
+| 英文员工手册、编号笔记和便签正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
+| 英文流程心里话和阶段提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
+| 开始页与介绍页英文源句 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
+| 结局和失败字幕英文源句 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
+| 最终控制器选择前的英文心里话 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+
+只改中文时，修改 `StationLanguageCatalog.Chinese` 中对应项的中文值。改英文时，同步修改显示该句的源脚本及词典左侧的英文键，保持完全一致。句子使用整段匹配，空格、换行和标点也属于匹配内容。保留 `\n` 换行、`\f` 左右页分隔和富文本标签的用途。新增显示文字使用 `StationLocalization.Set` 接入语言绑定。
+
+完成后在 Settings 中来回切换中文和英文，检查手册双页、其他纸张、心里话、菜单及结局的显示和排版。Windows 构建验证之外，Unity 编辑器可在进入值班、站立且关闭其他界面时按 **F11** 一键测试五机器人展示。
+
+## 本次同步的最终修复
+
+- `RobotDeskCollection` 复用导入的 GPU 网格，解决独立运行程序中复制不可读网格导致陈列机器人不可见的问题，并正确保留共享网格生命周期。
+- `OptionalPropInteraction` 自动发现道具时排除桌面陈列副本，防止再次收集。
+- `MonitorFault.shader` 将局部变量改为 `scanRow`，修复着色器编译兼容问题。
+- 该机器人修复与 2026-11-05 Windows 最终导出源文件对应。当时的构建成功，日志记录五个陈列对象均已启用。本次同步另复核现有五组规则测试。
+
+**English handoff** — This is the final native UI delivery branch. Use `final-delivery-native-ui` for Chinese and English copy edits. It includes the standalone-player robot display fix. When changing an English source string, update the matching dictionary key in `StationLanguageCatalog.cs` as well. Check both languages in Unity after editing.
+
+---
+
+
 <div align="center">
 
 # 夜尽之前
