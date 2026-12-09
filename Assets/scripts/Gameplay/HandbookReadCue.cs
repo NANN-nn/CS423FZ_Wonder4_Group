@@ -111,6 +111,12 @@ public sealed class HandbookReadCue : MonoBehaviour
             playerCamera = player != null ? player.InteractionCamera : Camera.main;
         }
         if (playerCamera == null || markerCanvas == null) return;
+        if (StationVr.Active)
+        {
+            StationVr.PlaceWorldMarker(markerCanvas, marker, position);
+            chevron.localRotation = Quaternion.identity;
+            return;
+        }
         RectTransform canvasRect = markerCanvas.transform as RectTransform;
         Vector3 screen = playerCamera.WorldToScreenPoint(position);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, null, out Vector2 point);

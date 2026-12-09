@@ -25,12 +25,12 @@ Shader "ZeroDuty/MonitorFault"
                 float _FaultTime;
                 float _CueAmount;
             CBUFFER_END
-            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+            struct Attributes { UNITY_VERTEX_INPUT_INSTANCE_ID  float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
+            struct Varyings { UNITY_VERTEX_OUTPUT_STEREO  float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(input); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output); output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 output.uv = input.uv;
                 return output;
             }

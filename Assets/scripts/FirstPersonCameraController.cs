@@ -78,7 +78,7 @@ public class FirstPersonCameraController : MonoBehaviour
 
     private void Update()
     {
-        if (!ready || !InputEnabled || !player.InputEnabled || !Application.isFocused) return;
+        if (StationVr.Active || !ready || !InputEnabled || !player.InputEnabled || !Application.isFocused) return;
         Mouse mouse = Mouse.current;
         if (mouse == null) return;
         if (lockCursor && Cursor.lockState != CursorLockMode.Locked)
@@ -96,7 +96,7 @@ public class FirstPersonCameraController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!ready) return;
+        if (StationVr.Active || !ready) return;
         bool moving = InputEnabled && player.InputEnabled && player.IsMoving && Application.isFocused;
         Vector3 offset = Vector3.zero;
         float roll = 0f;

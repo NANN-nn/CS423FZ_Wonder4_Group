@@ -18,13 +18,13 @@ Shader "ZeroDuty/InteractableSilhouetteMask"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
+            struct Attributes { UNITY_VERTEX_INPUT_INSTANCE_ID  float4 positionOS : POSITION; };
+            struct Varyings { UNITY_VERTEX_OUTPUT_STEREO  float4 positionCS : SV_POSITION; };
 
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(input); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output); output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 return output;
             }
 

@@ -47,14 +47,14 @@ Shader "ZeroDuty/DoubleSidedLit"
             CBUFFER_END
 
             struct Attributes
-            {
+            { UNITY_VERTEX_INPUT_INSTANCE_ID
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 uv : TEXCOORD0;
             };
 
             struct Varyings
-            {
+            { UNITY_VERTEX_OUTPUT_STEREO
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
@@ -66,7 +66,7 @@ Shader "ZeroDuty/DoubleSidedLit"
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(input); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output); VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
                 output.positionCS = positionInputs.positionCS;
                 output.positionWS = positionInputs.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
@@ -78,6 +78,7 @@ Shader "ZeroDuty/DoubleSidedLit"
 
             half4 Frag(Varyings input, FRONT_FACE_TYPE isFrontFace : FRONT_FACE_SEMANTIC) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 half faceSign = IS_FRONT_VFACE(isFrontFace, 1.0h, -1.0h);
                 half3 normalWS = NormalizeNormalPerPixel(input.normalWS) * faceSign;
                 half4 sample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;

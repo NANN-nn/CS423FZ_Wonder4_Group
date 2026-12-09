@@ -41,7 +41,7 @@ public class MonitorInteraction : MonoBehaviour, IPlayerInteractable
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && IsAvailable())
+        if (!StationVr.Active && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && IsAvailable())
             viewManager.BeginSession(player, playerLook);
     }
 
@@ -50,7 +50,7 @@ public class MonitorInteraction : MonoBehaviour, IPlayerInteractable
         return player != null && playerLook != null && viewManager != null
             && player.isActiveAndEnabled && player.InputEnabled && playerLook.isActiveAndEnabled
             && viewManager.isActiveAndEnabled && MonitorViewManager.ActiveSession == null
-            && interactionPoint != null && Application.isFocused
+            && interactionPoint != null && StationVr.InputFocused
             && (player.transform.position - interactionPoint.position).sqrMagnitude <= interactionDistance * interactionDistance
             && (IsLookingAtComputer() || IsLookingAtChair());
     }
@@ -60,7 +60,7 @@ public class MonitorInteraction : MonoBehaviour, IPlayerInteractable
         if (chairCollider == null || !chairCollider.enabled) return false;
         Camera camera = playerInteractor != null ? playerInteractor.InteractionCamera : Camera.main;
         if (camera == null) return false;
-        Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        Ray ray = StationVr.AimRay(camera);
         RaycastHit[] hits = Physics.RaycastAll(ray, 3f, ~0, QueryTriggerInteraction.Collide);
         Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
         foreach (RaycastHit hit in hits)
@@ -79,7 +79,7 @@ public class MonitorInteraction : MonoBehaviour, IPlayerInteractable
         Camera camera = playerInteractor != null ? playerInteractor.InteractionCamera : Camera.main;
         if (camera == null) return false;
 
-        Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        Ray ray = StationVr.AimRay(camera);
         bool screenInView = screenClick.TryGetScreenDistance(ray, 3f, out float screenDistance);
         RaycastHit[] hits = Physics.RaycastAll(ray, 3f, ~0, QueryTriggerInteraction.Collide);
         Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));

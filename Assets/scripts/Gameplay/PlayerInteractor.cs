@@ -18,7 +18,7 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private Transform holdPoint;
 
     public Camera InteractionCamera => interactionCamera;
-    public Transform HoldPoint => holdPoint;
+    public Transform HoldPoint => StationVr.HoldPoint != null ? StationVr.HoldPoint : holdPoint;
     public PickupItem HeldItem { get; private set; }
     public PickupItem StowedTool { get; private set; }
     public bool InputEnabled { get; set; } = true;
@@ -29,8 +29,11 @@ public class PlayerInteractor : MonoBehaviour
     {
         get
         {
-            if (!InputEnabled || !Application.isFocused || MonitorViewManager.ActiveSession != null)
+            if (!InputEnabled || !StationVr.InputFocused || MonitorViewManager.ActiveSession != null)
                 return null;
+            if (StationVr.Active)
+                return (current as MonoBehaviour) ?? (monitorInteraction != null
+                    && monitorInteraction.CanInteract(this) ? monitorInteraction : null);
             if (current is OptionalPropInteraction || current is ShortMusicPlayer)
                 return current as MonoBehaviour;
             if (HeldItem == null)
@@ -86,7 +89,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Update()
     {
-        if (!InputEnabled || MonitorViewManager.ActiveSession != null || !Application.isFocused)
+        if (!InputEnabled || MonitorViewManager.ActiveSession != null || !StationVr.InputFocused)
         {
             current = null;
             return;
@@ -95,9 +98,10 @@ public class PlayerInteractor : MonoBehaviour
         current = FindLookedAtInteractable();
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        bool interact = StationVr.Active ? StationVr.InteractPressed && !StationVr.PointerOverUi
+            : keyboard != null && keyboard.eKey.wasPressedThisFrame;
 
-        if (keyboard.eKey.wasPressedThisFrame)
+        if (interact)
         {
             // A collectible on the monitor desk must win over the desk's
             // seated-monitor interaction and nearby tool shortcuts.
@@ -111,19 +115,26 @@ public class PlayerInteractor : MonoBehaviour
                 current.Interact(this);
                 return;
             }
+            if (StationVr.Active)
+            {
+                if (monitorInteraction != null && monitorInteraction.CanInteract(this))
+                    monitorInteraction.Interact(this);
+                return;
+            }
             if (HeldItem == null && TryPickUpNearbyTool()) return;
             if (HeldItem != null && TryReturnHeldToolToHome()) return;
             TryPickUpNearbyDroppedItem();
         }
 
-        if (keyboard.qKey.wasPressedThisFrame && HeldItem != null)
+        if ((StationVr.Active ? StationVr.DropPressed : keyboard != null && keyboard.qKey.wasPressedThisFrame)
+            && HeldItem != null)
             DropHeldItem();
     }
 
     private IPlayerInteractable FindLookedAtInteractable()
     {
-        if (interactionCamera == null) return null;
-        Ray ray = interactionCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        if (interactionCamera == null || !StationVr.AimAvailable) return null;
+        Ray ray = StationVr.AimRay(interactionCamera);
         RaycastHit[] hits = Physics.RaycastAll(ray, interactionDistance, interactionLayers,
             QueryTriggerInteraction.Collide);
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
@@ -184,7 +195,7 @@ public class PlayerInteractor : MonoBehaviour
                 ? interactionDistance : propDistance;
             if (Vector3.Distance(interactionCamera.transform.position, center)
                 > maxDistance) continue;
-            Vector3 screen = interactionCamera.WorldToViewportPoint(center);
+            Vector3 screen = StationVr.AimViewport(interactionCamera, center);
             if (screen.z <= 0f) continue;
             float dx = screen.x - 0.5f, dy = screen.y - 0.5f;
             float screenDistance = dx * dx + dy * dy;
@@ -322,7 +333,7 @@ public class PlayerInteractor : MonoBehaviour
             StowedTool.gameObject.SetActive(false);
         }
         HeldItem = item;
-        item.SetHeld(this, holdPoint);
+        item.SetHeld(this, HoldPoint);
         GetComponent<InteractionFocusFeedback>()?.NotifyItemPickedUp();
         return true;
     }
@@ -365,7 +376,7 @@ public class PlayerInteractor : MonoBehaviour
             if (Vector3.Distance(interactionCamera.transform.position, aimPoint) > interactionDistance)
                 continue;
 
-            Vector3 screenPoint = interactionCamera.WorldToViewportPoint(aimPoint);
+            Vector3 screenPoint = StationVr.AimViewport(interactionCamera, aimPoint);
             if (screenPoint.z <= 0f) continue;
             float x = screenPoint.x - 0.5f;
             float y = screenPoint.y - 0.5f;
@@ -436,7 +447,7 @@ public class PlayerInteractor : MonoBehaviour
         Vector3 home = HeldItem.HomeAimPosition;
         if (Vector3.Distance(interactionCamera.transform.position, home) > interactionDistance)
             return false;
-        Vector3 screenPoint = interactionCamera.WorldToViewportPoint(home);
+        Vector3 screenPoint = StationVr.AimViewport(interactionCamera, home);
         if (screenPoint.z <= 0f) return false;
         float x = screenPoint.x - 0.5f;
         float y = screenPoint.y - 0.5f;

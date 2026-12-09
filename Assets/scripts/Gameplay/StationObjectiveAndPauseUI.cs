@@ -73,8 +73,13 @@ public sealed class StationObjectiveAndPauseUI : MonoBehaviour
                     || MonitorViewManager.ActiveSession != null || SequencePuzzle.IsPanelOpen);
             actionGroup.alpha = visible ? 1f : 0f;
         }
-        if (!Application.isFocused || Keyboard.current == null
-            || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (!StationVr.InputFocused) return;
+        if (StationVr.Active)
+        {
+            if (!StationVr.BackPressed || OptionalPropActivities.ReadingNote
+                || MonitorViewManager.ActiveSession != null) return;
+        }
+        else if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (paused)
         {
             if (currentPage == MenuPage.Pause) Resume();
@@ -88,13 +93,13 @@ public sealed class StationObjectiveAndPauseUI : MonoBehaviour
         bool show = ShiftStartMenu.ShiftStarted && !ShiftAudioDirector.EndingActive;
         MonitorViewManager monitor = MonitorViewManager.ActiveSession;
         if (openingControlsText != null)
-            openingControlsText.enabled = show && !Has("handbook_read") && !paused
+            openingControlsText.enabled = !StationVr.Active && show && !Has("handbook_read") && !paused
                 && !OptionalPropActivities.Busy && ReferencePictureView.ActiveView == null
                 && monitor == null && interactor != null && interactor.InputEnabled;
         if (escapeHintText == null) return;
         string message = show && !paused && (OptionalPropActivities.ReadingNote || monitor != null
             || ReferencePictureView.ActiveView != null)
-            ? "ESC — Close" : string.Empty;
+            ? StationVr.Active ? "Y — Close" : "ESC — Close" : string.Empty;
         escapeHintText.enabled = message.Length > 0;
         if (escapeHintText.text != message) StationLocalization.Set(escapeHintText, message);
     }

@@ -16,9 +16,9 @@ Shader "ZeroDuty/NativeMenuScreen"
             CBUFFER_START(UnityPerMaterial)
             float _FaultTime,_CueAmount,_Brightness;
             CBUFFER_END
-            struct A{float4 positionOS:POSITION;float2 uv:TEXCOORD0;};
-            struct V{float4 positionCS:SV_POSITION;float2 uv:TEXCOORD0;};
-            V Vert(A v){V o;o.positionCS=TransformObjectToHClip(v.positionOS.xyz);o.uv=v.uv;return o;}
+            struct A{ UNITY_VERTEX_INPUT_INSTANCE_ID float4 positionOS:POSITION;float2 uv:TEXCOORD0;};
+            struct V{ UNITY_VERTEX_OUTPUT_STEREO float4 positionCS:SV_POSITION;float2 uv:TEXCOORD0;};
+            V Vert(A v){V o;UNITY_SETUP_INSTANCE_ID(v); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); o.positionCS=TransformObjectToHClip(v.positionOS.xyz);o.uv=v.uv;return o;}
             float Hash(float2 p){return frac(sin(dot(p,float2(12.9898,78.233)))*43758.5453);}
             half4 Frag(V v):SV_Target
             {

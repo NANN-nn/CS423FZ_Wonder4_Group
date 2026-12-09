@@ -31,19 +31,19 @@ Shader "ZeroDuty/InteractableOutline"
             CBUFFER_END
 
             struct Attributes
-            {
+            { UNITY_VERTEX_INPUT_INSTANCE_ID
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
             };
             struct Varyings
-            {
+            { UNITY_VERTEX_OUTPUT_STEREO
                 float4 positionCS : SV_POSITION;
             };
 
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(input); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output); float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
                 if (_OutlineWidth > 0.0)
                     positionWS += normalize(normalWS) * _OutlineWidth;

@@ -52,7 +52,7 @@ public sealed class ShiftStartMenu : MonoBehaviour
         var root=new GameObject("Native Menu Room Camera");root.transform.SetParent(transform,false);
         roomCamera=root.AddComponent<Camera>();
         Camera player=Camera.main;if(player!=null)roomCamera.CopyFrom(player);
-        roomCamera.enabled=false;roomCamera.nearClipPlane=.03f;roomCamera.fieldOfView=68f;
+        roomCamera.enabled=false;roomCamera.stereoTargetEye=StereoTargetEyeMask.None;roomCamera.nearClipPlane=.03f;roomCamera.fieldOfView=68f;
         roomCamera.cullingMask &= ~(1<<31);
         MonitorViewManager monitor=FindFirstObjectByType<MonitorViewManager>();
         menuFeeds=FindFirstObjectByType<MonitorCameraController>();
@@ -81,7 +81,7 @@ public sealed class ShiftStartMenu : MonoBehaviour
     {
         if(!visible)return;
         Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
-        if(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)ShowPage(mainPage);
+        if(StationVr.Active?StationVr.BackPressed:Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)ShowPage(mainPage);
     }
     private void LateUpdate()
     {

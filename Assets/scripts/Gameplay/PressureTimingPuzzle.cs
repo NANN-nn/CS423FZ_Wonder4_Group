@@ -148,12 +148,13 @@ public class PressureTimingPuzzle : MonoBehaviour, IPlayerInteractable
         if (ShiftAudioDirector.EndingActive) SetLeakAudio(false);
         if (activeInteractor == null) return;
         if (ShiftAudioDirector.EndingActive || Time.timeScale <= 0f) return;
-        if (!Application.isFocused || Mouse.current == null || !Mouse.current.leftButton.isPressed)
+        if (!StationVr.InputFocused || (StationVr.Active ? !StationVr.UseHeld
+            : Mouse.current == null || !Mouse.current.leftButton.isPressed))
         {
             buttonHeld = false;
             panelSkin?.ReleaseGasButton();
         }
-        if (!Application.isFocused) return;
+        if (!StationVr.InputFocused) return;
         bool channelFinished = pressureState.Advance(Time.deltaTime, buttonHeld);
         needlePosition = pressureState.Pressure;
         successes = pressureState.CompletedChannels;

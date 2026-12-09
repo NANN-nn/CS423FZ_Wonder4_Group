@@ -103,9 +103,15 @@ public class MonitorScreenClick : MonoBehaviour
             || view.FocusedIndex != showingIndex)) RestoreScreen();
 
         if (view == null || !view.IsSeated || viewCamera == null
-            || !Application.isFocused || Mouse.current == null
-            || !Mouse.current.leftButton.wasPressedThisFrame) return;
-
+            || !StationVr.InputFocused) return;
+        if (StationVr.Active)
+        {
+            if (!StationVr.UsePressed || StationVr.PointerOverUi) return;
+            if (TryGetPointedScreen(StationVr.AimRay(viewCamera), out int screen))
+                ShowScreen(screen);
+            return;
+        }
+        if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
         Vector2 pointer = Mouse.current.position.ReadValue();
         // Arrow clicks belong only to UI; do not also hit a screen behind it.
         if (navigationRoot != null && navigationRoot.activeInHierarchy
@@ -150,6 +156,21 @@ public class MonitorScreenClick : MonoBehaviour
             }
         }
         if (closestIndex >= 0) ShowScreen(closestIndex);
+    }
+
+    private bool TryGetPointedScreen(Ray ray, out int index)
+    {
+        index = -1;
+        float nearest = clickDistance;
+        for (int i = 0; i < 3; i++)
+        {
+            Renderer display = GetDisplay(i);
+            if (display == null || !display.bounds.IntersectRay(ray, out float distance)
+                || distance >= nearest) continue;
+            index = i;
+            nearest = distance;
+        }
+        return index >= 0;
     }
 
     private void LateUpdate()
