@@ -28,6 +28,7 @@ internal sealed class StationVrPanels
     private GameObject drag;
     private RaycastResult pressHit;
     public bool PointerOverUi { get; private set; }
+    public bool PointerOverControl { get; private set; }
     public float Distance { get; private set; }
 
     public StationVrPanels(Camera eyeCamera) => eye = eyeCamera;
@@ -89,6 +90,8 @@ internal sealed class StationVrPanels
                 screen = projected;
             }
         PointerOverUi = best.gameObject != null;
+        Selectable control = PointerOverUi ? best.gameObject.GetComponentInParent<Selectable>() : null;
+        PointerOverControl = control != null && control.isActiveAndEnabled && control.IsInteractable();
         Distance = nearest;
         pointer.delta = screen - lastScreen;
         pointer.position = screen;

@@ -43,6 +43,7 @@ public sealed class StationVr : MonoBehaviour
     private MonitorViewManager seat;
     private Vector3 seatTrackingCenter;
     private MonitorCameraController cctv;
+    private MonitorScreenClick monitorScreens;
     private float nextFeedRefresh;
 
     public static bool Active => active != null;
@@ -183,6 +184,7 @@ public sealed class StationVr : MonoBehaviour
                 camera.GetUniversalAdditionalCameraData().allowXRRendering = false;
             }
         cctv = FindAnyObjectByType<MonitorCameraController>();
+        monitorScreens = cctv != null ? cctv.GetComponent<MonitorScreenClick>() : null;
         if (cctv != null)
             for (int i = 0; i < 3; i++)
             {
@@ -252,22 +254,32 @@ public sealed class StationVr : MonoBehaviour
         Ray ray = ControllerRay;
         panels.Update(ray, focused && readyToAim, UsePressed, UseHeld, UseReleased);
         bool focus = interactor.InputEnabled && interactor.FeedbackTarget != null;
-        if (!simulated && readyToAim && haptic.controls.Count > 0
-            && (UsePressed && panels.PointerOverUi || InteractPressed && focus))
-            OpenXRInput.SendHapticImpulse(haptic, .22f, .055f);
         beam.enabled = focused && readyToAim && (panels.PointerOverUi || focus || seat != null);
         reticle.enabled = false;
         if (beam.enabled)
         {
             float length = panels.PointerOverUi ? panels.Distance : 2f;
-            bool hitSurface = panels.PointerOverUi;
-            if (!panels.PointerOverUi && Physics.Raycast(ray, out RaycastHit hit, length,
-                ~0, QueryTriggerInteraction.Ignore))
+            bool validTarget = panels.PointerOverControl;
+            bool screenTarget = !panels.PointerOverUi && seat != null && monitorScreens != null
+                && monitorScreens.TryGetPointedScreen(ray, out _, out length);
+            if (screenTarget)
             {
-                length = hit.distance;
-                hitSurface = true;
+                validTarget = true;
             }
-            Color tint = panels.PointerOverUi || focus
+            else if (!panels.PointerOverUi)
+            {
+                length = 2f;
+                if (Physics.Raycast(ray, out RaycastHit hit, length, ~0, QueryTriggerInteraction.Ignore))
+                {
+                    length = hit.distance;
+                    validTarget = focus;
+                }
+            }
+            if (!simulated && haptic.controls.Count > 0
+                && (UsePressed && (panels.PointerOverControl || screenTarget) || InteractPressed && focus))
+                OpenXRInput.SendHapticImpulse(haptic, .22f, .055f);
+
+            Color tint = validTarget
                 ? new Color(.28f, .78f, .78f, .82f) : new Color(.36f, .50f, .51f, .48f);
             beam.startColor = tint;
             tint.a *= .65f;
@@ -275,18 +287,20 @@ public sealed class StationVr : MonoBehaviour
             beam.SetPosition(0, ray.origin);
             Vector3 endpoint = ray.GetPoint(length);
             beam.SetPosition(1, endpoint);
-            if (hitSurface)
+            if (validTarget)
             {
                 // Face the eye and sit just in front of the hit surface. Scale
                 // with eye distance so the target stays small and legible.
                 Vector3 toEye = eye.transform.position - endpoint;
                 reticle.transform.SetPositionAndRotation(endpoint + toEye.normalized * .004f,
                     Quaternion.LookRotation(-toEye, eye.transform.up));
-                float radius = Mathf.Clamp(toEye.magnitude * .01f, .003f, .025f);
+                bool pressing = UseHeld && (panels.PointerOverControl || screenTarget) || grip.IsPressed() && focus;
+                float radius = Mathf.Clamp(toEye.magnitude * (pressing ? .008f : .01f), .003f, .025f);
                 for (int i = 0; i < reticlePoints.Length; i++)
                     reticlePoints[i] = reticleDirections[i] * radius;
                 reticle.SetPositions(reticlePoints);
                 reticle.widthMultiplier = radius * .36f;
+                reticle.startColor = reticle.endColor = pressing ? Color.white : new Color(.68f, .96f, .96f, 1f);
                 reticle.enabled = true;
             }
         }

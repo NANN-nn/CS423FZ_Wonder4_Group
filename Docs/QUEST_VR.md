@@ -24,7 +24,7 @@ Windows 电脑运行游戏，通过 Meta Horizon Link 将 OpenXR 双眼画面传
 | 左手 Y | 返回或暂停 |
 | 按下左摇杆 | 将当前头部位置设为追踪中心 |
 
-青色小圆环标出右手柄射线的落点。气阀按住扳机加压，松开减压。电闸用射线点击可见的接点和拉杆。监控视点固定在座位，头部可以自由转动。墙面参照画保留实际空间尺寸，可以靠近查看。集齐机器人后，手册桌陈列照常出现，五只同时亮眼。结局镜头在空间面板播放。
+转头查看环境，用右手柄指向要操作的目标。青色小圆环标出可操作的落点，按下时缩小并变亮。气阀按住扳机加压，松开减压。电闸用射线点击可见的接点和拉杆。监控视点固定在座位，头部可以自由转动。墙面参照画保留实际空间尺寸，可以靠近查看。集齐机器人后，手册桌陈列照常出现，五只同时亮眼。结局镜头在空间面板播放。
 
 ## 工程及构建
 
@@ -45,3 +45,4 @@ Windows 电脑运行游戏，通过 Meta Horizon Link 将 OpenXR 双眼画面传
 - [Alien: Rogue Incursion 的官方更新](https://survios.com/studio/alien-rogue-incursion-hotfix-1-07/) 讨论手持工具的跟随和重量反馈。本站探测器采用手柄追踪和原有充能声。
 - [Resident Evil 4 VR Mode 开发者访谈](https://blog.playstation.com/2023/12/06/resident-evil-4-vr-mode-interview-new-gameplay-features-learnings-from-re-village-and-more/) 展示了既有玩法如何改为手部操作。本站保持设施的冷色金属与琥珀告警色，把生产界面转进空间，故事演出始终保留头部控制。
 - 头显连接、运行时和构建配置参考 [Meta Horizon Link](https://www.meta.com/help/quest/509273027107091/) 和 [Unity OpenXR](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.16/manual/index.html)。
+- 手柄射线、命中圆环和近距离抓取参考 [Meta 的射线交互规范](https://developers.meta.com/vr/design/raycasting_usage/) 和 [Unity 的射线视觉反馈](https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.0/manual/xr-interactor-line-visual.html)。
