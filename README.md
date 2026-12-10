@@ -1,45 +1,68 @@
-# 最终版本协作入口
+# 《夜尽之前》 · Quest 独立版交付
 
-**请以 `final-delivery-native-ui` 分支作为最终版本，并在此分支上修改中英文。**
+组员直接从这里开始。**头显版以 `quest-standalone` 分支为准**。安装包、预览和可选的 Windows 版本统一放在 [GitHub Release](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)。
 
-本分支对应去掉大部分 AI 图像后的原生 UI 最终版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
+| 想做什么 | 选哪个文件或分支 |
+| --- | --- |
+| 在 Quest 3／3S 上玩 | 下载 `EndOfShift-Quest.apk`。安装完成后可以拔线，在头显里独立运行 |
+| 在 Windows 上试玩 | 解压 `EndOfShift-Windows-PCVR.zip`，打开 `EndOfShift.exe` |
+| 在 Windows 上测试原来的串流模式 | 先进入 Quest Link，再运行 Windows 包里的 `Play-VR.cmd`。对应源代码分支为 [`quest-vr`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr) |
+| 修改独立版的文字、场景或玩法 | 从 [`quest-standalone`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone) 创建自己的分支。改完请把 PR 提回 `quest-standalone` |
+| 查阅原有桌面交付 | [`final-delivery-native-ui`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui) |
 
-`quest-standalone` 分支以该桌面最终版为基础，提供 Quest 3／3S 独立 APK。安装、手柄操作和构建步骤见 [Quest 独立版说明](Docs/QUEST_STANDALONE.md)。`quest-vr` 分支提供 [Windows 串流版](Docs/QUEST_VR.md)。
+## 安装到 Quest 3／3S
 
-## 获取这一版
+1. 为头显开启开发者模式，用 USB 数据线接到电脑，在头显里允许 USB 调试。[Meta 官方步骤](https://developers.meta.com/vr/documentation/android-apps/enable-developer-mode/)
+2. 在 APK 所在目录运行下面两行。第一行列出设备，显示 `device` 后再执行第二行。也可以用 Meta Quest Developer Hub 安装同一个 APK。
+
+   ```powershell
+   adb devices
+   adb install -r .\EndOfShift-Quest.apk
+   ```
+
+3. 戴上头显，在应用库的 **未知来源 / Unknown Sources** 里打开 **End of Shift**。安装完成后可以拔线。
+
+转头或探身查看环境，左摇杆移动，右摇杆分段转向。用右手柄瞄准，青色圆环亮起时可以操作。右扳机点击面板或使用工具，右握键拿取或操作近处物品，右手 B 放下，左手 Y 返回或暂停。气阀按住扳机加压，松开减压。
+
+![独立版气阀与手柄射线的 Unity 移动端画质预览](Docs/media/quest-standalone-preview.png)
+
+## 打开 Unity 工程
+
+用 Git 和 Git LFS 获取完整工程。仓库里的场景、模型、材质和音频都会随工程拉取。
 
 ```bash
 git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
+git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
+cd End-of-Shift-Quest
 git lfs pull
 ```
 
-已有克隆请先提交自己的修改，再切换到 `final-delivery-native-ui` 并执行 `git pull --ff-only` 与 `git lfs pull`。通过 Unity 6000.4.10f1 打开项目，在 `Assets/Resources/Scenes/first.unity` 进入 Play。
+使用 Unity **6000.4.10f1** 打开项目。主场景是 `Assets/Resources/Scenes/first.unity`。在编辑器里可以先用桌面操作检查排版和流程。要重新出 Quest APK，请安装 Unity Hub 的 Android Build Support、SDK & NDK Tools 和 OpenJDK，然后按 [独立版构建说明](Docs/QUEST_STANDALONE.md) 导出。
 
-## 修改中英文的位置
+## 修改游戏中英文
 
-| 需要修改的内容 | 文件 |
+| 内容 | 文件 |
 | --- | --- |
-| 中文翻译与英文源句对应表 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
-| 英文员工手册、编号笔记和便签正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
-| 英文流程心里话和阶段提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
-| 开始页与介绍页英文源句 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
-| 结局和失败字幕英文源句 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
-| 最终控制器选择前的英文心里话 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+| 中文翻译与英文匹配键 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
+| 员工手册、编号笔记和便签的英文正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
+| 主角心里话和流程提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
+| 开始页和介绍页 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
+| 结局与失败台词 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
+| 最终控制器选择前的文字 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
 
-只改中文时，修改 `StationLanguageCatalog.Chinese` 中对应项的中文值。改英文时，同步修改显示该句的源脚本及词典左侧的英文键，保持完全一致。句子使用整段匹配，空格、换行和标点也属于匹配内容。保留 `\n` 换行、`\f` 左右页分隔和富文本标签的用途。新增显示文字使用 `StationLocalization.Set` 接入语言绑定。
+只改中文时改翻译表右侧的中文值。改英文时，同时更新显示该句的源脚本和翻译表左侧的英文键。空格、标点和换行都参与匹配。手册的 `\n` 用于换行，`\f` 用于分开左右页。
 
-完成后在 Settings 中来回切换中文和英文，检查手册双页、其他纸张、心里话、菜单及结局的显示和排版。Windows 构建验证之外，Unity 编辑器可在进入值班、站立且关闭其他界面时按 **F11** 一键测试五机器人展示。
+改完后在 Settings 里来回切换中英文，检查手册、纸条、菜单和片尾。桌面编辑器进入值班后可按 **F11** 测试五个机器人在手册桌上的陈列。
 
-## 本次同步的最终修复
+## 验证范围
 
-- `RobotDeskCollection` 复用导入的 GPU 网格，解决独立运行程序中复制不可读网格导致陈列机器人不可见的问题，并正确保留共享网格生命周期。
-- `OptionalPropInteraction` 自动发现道具时排除桌面陈列副本，防止再次收集。
-- `MonitorFault.shader` 将局部变量改为 `scanRow`，修复着色器编译兼容问题。
-- 该机器人修复与 2026-11-05 Windows 最终导出源文件对应。当时的构建成功，日志记录五个陈列对象均已启用。本次同步另复核现有五组规则测试。
+APK 签名、ARM64、OpenXR 库和 Quest 3／3S 设备清单已核对。Unity 模拟已走通开场、手册、监控座位、气阀和电闸。截图来自 Unity 的移动端画质预览。斜站在气阀旁时，设备外壳可能遮到空间面板的一角。真机启动、双眼画面、追踪和帧率仍待接上头显验收。
 
-**English handoff** — This is the final native UI delivery branch. Use `final-delivery-native-ui` for Chinese and English copy edits. It includes the standalone-player robot display fix. When changing an English source string, update the matching dictionary key in `StationLanguageCatalog.cs` as well. Check both languages in Unity after editing.
+## English quick start
+
+Download `EndOfShift-Quest.apk` from the [release](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0), install it on a Quest 3 or 3S using Developer Mode and ADB, then launch **End of Shift** from **Unknown Sources**. The headset runs the game independently after installation.
+
+For Unity edits, clone `quest-standalone` with Git LFS and open `Assets/Resources/Scenes/first.unity` in Unity 6000.4.10f1. For English text changes, update the source string and its matching key in `StationLanguageCatalog.cs`. Check both languages in Settings before opening a PR.
 
 ---
 
