@@ -4,7 +4,7 @@
 
 本分支对应去掉大部分 AI 图像后的原生 UI 最终版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
 
-`quest-vr` 分支以该桌面最终版为基础，加入了 Quest 3／3S 的 Windows 串流模式。启动方式、手柄操作和重新构建步骤见 [串流版说明](Docs/QUEST_VR.md)。
+`quest-standalone` 分支以该桌面最终版为基础，提供 Quest 3／3S 独立 APK。安装、手柄操作和构建步骤见 [Quest 独立版说明](Docs/QUEST_STANDALONE.md)。`quest-vr` 分支提供 [Windows 串流版](Docs/QUEST_VR.md)。
 
 ## 获取这一版
 

@@ -77,9 +77,11 @@ public sealed class StationVr : MonoBehaviour
     {
         string[] args = Environment.GetCommandLineArgs();
         bool preview = Application.isEditor && Array.IndexOf(args, "-station-vr-preview") >= 0;
-        bool requested = Array.IndexOf(args, "-station-vr") >= 0;
+        bool quest = Application.platform == RuntimePlatform.Android;
+        bool requested = quest || Array.IndexOf(args, "-station-vr") >= 0;
         if (!requested && !preview) yield break;
-        if (!preview)
+        // XR Plug-in Management starts the Android loader before loading the scene.
+        if (!preview && !quest)
         {
             XRManagerSettings manager = XRGeneralSettings.Instance?.Manager;
             if (manager == null)
@@ -109,7 +111,7 @@ public sealed class StationVr : MonoBehaviour
             Debug.LogError("[Station VR] OpenXR did not start. Check the active runtime and loader.");
             yield break;
         }
-        if (!preview) Application.runInBackground = true;
+        if (!preview && !quest) Application.runInBackground = true;
         Install(actor, preview);
     }
 
