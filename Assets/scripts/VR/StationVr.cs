@@ -25,7 +25,10 @@ public sealed class StationVr : MonoBehaviour
     private PlayerInteractor interactor;
     private StationVrPanels panels;
     private LineRenderer beam;
+    private LineRenderer reticle;
     private Material beamMaterial;
+    private readonly Vector3[] reticleDirections = new Vector3[24];
+    private readonly Vector3[] reticlePoints = new Vector3[24];
 
     private InputAction headPosition, headRotation, headTracked;
     private InputAction handPosition, handRotation, aimPosition, aimRotation, handTracked;
@@ -196,6 +199,24 @@ public sealed class StationVr : MonoBehaviour
         beam.receiveShadows = false;
         Shader beamShader = Shader.Find("Sprites/Default");
         if (beamShader != null) beam.sharedMaterial = beamMaterial = new Material(beamShader);
+        var cursor = new GameObject("Station Controller Reticle");
+        cursor.transform.SetParent(transform, false);
+        reticle = cursor.AddComponent<LineRenderer>();
+        reticle.enabled = false;
+        reticle.useWorldSpace = false;
+        reticle.loop = true;
+        reticle.alignment = LineAlignment.TransformZ;
+        reticle.positionCount = reticlePoints.Length;
+        reticle.startColor = reticle.endColor = new Color(.68f, .96f, .96f, 1f);
+        reticle.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        reticle.receiveShadows = false;
+        reticle.sortingOrder = short.MaxValue;
+        if (beamMaterial != null) reticle.sharedMaterial = beamMaterial;
+        for (int i = 0; i < reticleDirections.Length; i++)
+        {
+            float angle = 2f * Mathf.PI * i / reticleDirections.Length;
+            reticleDirections[i] = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+        }
         panels = new StationVrPanels(eye);
         SampleTracking();
         Application.onBeforeRender += SampleTracking;
@@ -235,19 +256,39 @@ public sealed class StationVr : MonoBehaviour
             && (UsePressed && panels.PointerOverUi || InteractPressed && focus))
             OpenXRInput.SendHapticImpulse(haptic, .22f, .055f);
         beam.enabled = focused && readyToAim && (panels.PointerOverUi || focus || seat != null);
+        reticle.enabled = false;
         if (beam.enabled)
         {
             float length = panels.PointerOverUi ? panels.Distance : 2f;
+            bool hitSurface = panels.PointerOverUi;
             if (!panels.PointerOverUi && Physics.Raycast(ray, out RaycastHit hit, length,
                 ~0, QueryTriggerInteraction.Ignore))
+            {
                 length = hit.distance;
+                hitSurface = true;
+            }
             Color tint = panels.PointerOverUi || focus
                 ? new Color(.28f, .78f, .78f, .82f) : new Color(.36f, .50f, .51f, .48f);
             beam.startColor = tint;
             tint.a *= .65f;
             beam.endColor = tint;
             beam.SetPosition(0, ray.origin);
-            beam.SetPosition(1, ray.GetPoint(length));
+            Vector3 endpoint = ray.GetPoint(length);
+            beam.SetPosition(1, endpoint);
+            if (hitSurface)
+            {
+                // Face the eye and sit just in front of the hit surface. Scale
+                // with eye distance so the target stays small and legible.
+                Vector3 toEye = eye.transform.position - endpoint;
+                reticle.transform.SetPositionAndRotation(endpoint + toEye.normalized * .004f,
+                    Quaternion.LookRotation(-toEye, eye.transform.up));
+                float radius = Mathf.Clamp(toEye.magnitude * .01f, .003f, .025f);
+                for (int i = 0; i < reticlePoints.Length; i++)
+                    reticlePoints[i] = reticleDirections[i] * radius;
+                reticle.SetPositions(reticlePoints);
+                reticle.widthMultiplier = radius * .36f;
+                reticle.enabled = true;
+            }
         }
     }
 
