@@ -29,9 +29,11 @@ Windows 电脑运行游戏，通过 Meta Horizon Link 将 OpenXR 双眼画面传
 ## 工程及构建
 
 - Unity 的 Windows 构建使用 OpenXR、Touch 控制器配置和单通道实例化立体渲染。需要重建 XR 配置时，运行 `Tools > End of Shift > Configure PC VR`。
-- 在 Build Profiles 选 Windows x86-64，使用主场景 `Assets/Resources/Scenes/first.unity`。批处理构建可以将 `EOS_VR_BUILD_OUTPUT` 设为项目外的输出目录，然后用 `-batchmode -nographics -quit -buildTarget Win64 -executeMethod StationVrBuild.BuildWindows` 启动 Unity。
+- 在 Build Profiles 选 Windows x86-64，使用主场景 `Assets/Resources/Scenes/first.unity`。批处理构建可以将 `EOS_VR_BUILD_OUTPUT` 设为项目外的输出目录，然后用 `-batchmode -nographics -quit -buildTarget Win64 -executeMethod StationVrBuild.BuildWindows` 启动 Unity。该构建入口会生成 `Play-VR.cmd`。
 
 ## 真机验收顺序
+
+Windows 构建和 Unity 模拟交互已通过检查。Quest 3／3S 的 Link 连接、双眼画面和实体手柄输入需要接上设备后按下列步骤确认。
 
 1. 进入 Link 后启动游戏，确认双眼画面、头部位置和转动正常。
 2. 用扳机通过主菜单和介绍页，用左右摇杆移动、转向，阅读手册并在控制室使用监控。

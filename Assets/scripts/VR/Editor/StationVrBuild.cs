@@ -81,6 +81,8 @@ public static class StationVrBuild
         });
         if (report.summary.result != BuildResult.Succeeded)
             throw new InvalidOperationException($"{target} build failed: {report.summary.result}, {report.summary.totalErrors} errors");
+        File.WriteAllText(Path.Combine(destination, "Play-VR.cmd"),
+            "@echo off\r\npushd \"%~dp0\"\r\nstart \"\" \"%~dp0EndOfShift.exe\" -station-vr -force-d3d11\r\npopd\r\n");
         Debug.Log($"[Station VR] {target} build succeeded ({report.summary.totalSize} bytes).");
     }
 }

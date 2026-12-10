@@ -165,7 +165,7 @@ public sealed class StationVr : MonoBehaviour
         drop = Bind(right + "secondaryButton", true);
         trigger = Bind(right + "triggerPressed", true);
         back = Bind(left + "secondaryButton", true);
-        recenter = Bind(left + "primary2DAxisClick", true);
+        recenter = Bind(left + "thumbstickClicked", true);
         haptic = Bind(right + "haptic");
         if (preview)
         {
@@ -334,6 +334,7 @@ public sealed class StationVr : MonoBehaviour
         if (!calibrated)
         {
             neutralHead = raw;
+            seatTrackingCenter = raw;
             calibrated = true;
         }
         MonitorViewManager nextSeat = MonitorViewManager.ActiveSession;
