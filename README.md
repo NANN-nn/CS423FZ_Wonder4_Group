@@ -81,7 +81,7 @@ For Unity edits, clone `quest-standalone` with Git LFS and open `Assets/Resource
 ![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
 ![Delivery](https://img.shields.io/badge/Version-Final_Delivery-8b7050)
 
-[中文介绍](#中文介绍) · [English](#english) · [开始体验 / Play](#开始体验--get-started) · [操作 / Controls](#操作--controls)
+[中文介绍](#中文介绍) · [English](#english) · [桌面版开始体验 / Desktop quick start](#桌面版开始体验--desktop-quick-start) · [操作 / Controls](#操作--controls)
 
 ![控制室实机画面 · In-game control room](Docs/media/control-room.png)
 
@@ -192,13 +192,17 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 
 </details>
 
-## 开始体验 / Get started
+## 桌面版开始体验 / Desktop quick start
 
-**最终交付版 / Final delivery:** `final-delivery-native-ui`  
+桌面键鼠版的原始交付分支为 `final-delivery-native-ui`。
+
+The original keyboard-and-mouse delivery is on `final-delivery-native-ui`.
+
 **Unity:** `6000.4.10f1` · **输入 / Input:** 键盘与鼠标 / Keyboard and mouse
 
-仓库提供完整 Unity 源项目，当前通过 Unity 编辑器运行。  
-This repository contains the complete Unity source project. Run the current delivery in the Unity Editor.
+以下步骤用于从 Unity 编辑器运行桌面版。
+
+Follow these steps to run the desktop version in the Unity Editor.
 
 ### 1 · 下载 / Clone
 
