@@ -2,7 +2,7 @@
 
 **请以 `final-delivery-native-ui` 分支作为最终版本，并在此分支上修改中英文。**
 
-本分支对应去掉大部分 AI 图像后的原生 UI 最终版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
+本分支是采用原生界面的 Windows 桌面交付版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
 
 ## 获取这一版
 
@@ -68,7 +68,7 @@ git lfs pull
 
 上一班的人已经走了。地底下只剩下你、三台监控，以及一本留在桌上的员工手册。
 
-墙上的照片记录着房间原本的样子。监控里的变化，有时小到让你怀疑自己的记忆。走廊里多出来的东西、泄漏的气体、失灵的电路，都得在规定时间内处理。你可以回到座位上，再确认一遍。
+桌上方的三张照片，分别对应下方三台监控的视角。夜班里，你要往返于控制台与现场，处理五起异常。监控里的变化，有时小到让你怀疑自己的记忆。走廊里多出来的东西、泄漏的气体、失灵的电路，都得在规定时间内处理。你可以回到座位上，再确认一遍。
 
 但有些东西，已经离你更近了。
 
@@ -104,7 +104,7 @@ git lfs pull
 
 The last shift has gone home. Down here, it's just you, three monitors, and an employee handbook left on the desk.
 
-The photographs on the wall show how the rooms should look. Changes on the monitors can be small enough to make you question your memory. An object in the corridor. A leaking valve. A failed circuit. Each incident needs your attention before time runs out. You can always return to your seat and check again.
+Each photograph above the desk shows the same view as the monitor beneath it. Over five incidents, you leave the desk to investigate what changed and return to check the feeds. Changes on the monitors can be small enough to make you question your memory. An object in the corridor. A leaking valve. A failed circuit. Each incident needs your attention before time runs out. You can always return to your seat and check again.
 
 But something else has been getting closer.
 
@@ -229,9 +229,11 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 ### 制作说明 / Production notes
 
-本版本使用原生绘制的控制面板与纸张 UI，开始页和结局通过 Unity 场景实时渲染。游戏过程中的鬼影保留 AI 生成贴图，代码与设计有 AI 辅助；历史美术资源状态见素材记录。第三方素材沿用各自授权。
+控制面板和手册由 Unity 原生界面绘制。开场与结局使用实时场景镜头。游戏中的鬼影在三张姿态贴图之间切换。
 
-This version uses native geometry for panels and paper UI, with Unity-rendered scenes for the menu and endings. In-game ghost cutouts remain AI-generated; code and design were AI-assisted. See the asset register for historical artwork. Third-party assets retain their respective licenses.
+Unity draws the panels and handbook and renders the opening and endings in real time. The in-game shadow cycles through three poses.
+
+[鬼影素材来源与开发辅助说明 / Artwork and development credits · Wonder4 report, ref. 14](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
