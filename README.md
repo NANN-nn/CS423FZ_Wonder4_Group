@@ -24,7 +24,7 @@
 
 上一班的人已经走了。地底下只剩下你、三台监控，以及一本留在桌上的员工手册。
 
-墙上的照片记录着房间原本的样子。监控里的变化，有时小到让你怀疑自己的记忆。走廊里多出来的东西、泄漏的气体、失灵的电路，都得在规定时间内处理。你可以回到座位上，再确认一遍。
+桌上方的三张照片，分别对应下方三台监控的视角。夜班里，你要往返于控制台与现场，处理五起异常。监控里的变化，有时小到让你怀疑自己的记忆。走廊里多出来的东西、泄漏的气体、失灵的电路，都得在规定时间内处理。你可以回到座位上，再确认一遍。
 
 但有些东西，已经离你更近了。
 
@@ -60,7 +60,7 @@
 
 The last shift has gone home. Down here, it's just you, three monitors, and an employee handbook left on the desk.
 
-The photographs on the wall show how the rooms should look. Changes on the monitors can be small enough to make you question your memory. An object in the corridor. A leaking valve. A failed circuit. Each incident needs your attention before time runs out. You can always return to your seat and check again.
+Each photograph above the desk shows the same view as the monitor beneath it. Over five incidents, you leave the desk to investigate what changed and return to check the feeds. Changes on the monitors can be small enough to make you question your memory. An object in the corridor. A leaking valve. A failed circuit. Each incident needs your attention before time runs out. You can always return to your seat and check again.
 
 But something else has been getting closer.
 
@@ -125,6 +125,14 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 
 ## 开始体验 / Get started
 
+[Windows 与 Quest 3 / 3S 下载 · Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [Quest 安装与操作 · Standalone setup](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone)
+
+桌面版与独立头显版共用同一个 Unity 场景。Windows 版解压后运行 `EndOfShift.exe`。Quest 版安装 `EndOfShift-Quest.apk` 后可拔线运行。
+
+Both versions share one Unity scene. Extract the Windows build and run `EndOfShift.exe`, or install `EndOfShift-Quest.apk` on Quest 3 or 3S and play without a PC.
+
+### 桌面工程 / Desktop project
+
 **最终交付版 / Final delivery:** `final-delivery-native-ui`  
 **Unity:** `6000.4.10f1` · **输入 / Input:** 键盘与鼠标 / Keyboard and mouse
 
@@ -185,9 +193,11 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 ### 制作说明 / Production notes
 
-本版本使用原生绘制的控制面板与纸张 UI，开始页和结局通过 Unity 场景实时渲染。游戏过程中的鬼影保留 AI 生成贴图，代码与设计有 AI 辅助；历史美术资源状态见素材记录。第三方素材沿用各自授权。
+控制面板和手册由 Unity 原生界面绘制。开场与结局使用实时场景镜头。游戏中的鬼影在三张姿态贴图之间切换。
 
-This version uses native geometry for panels and paper UI, with Unity-rendered scenes for the menu and endings. In-game ghost cutouts remain AI-generated; code and design were AI-assisted. See the asset register for historical artwork. Third-party assets retain their respective licenses.
+Unity draws the panels and handbook and renders the opening and endings in real time. The in-game shadow cycles through three poses.
+
+[鬼影素材来源与开发辅助说明 / Artwork and development credits · Wonder4 report, ref. 14](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
