@@ -2,7 +2,7 @@
 
 **请以 `final-delivery-native-ui` 分支作为最终版本，并在此分支上修改中英文。**
 
-本分支对应去掉大部分 AI 图像后的原生 UI 最终版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
+本分支沿用桌面版的原生界面。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
 
 `quest-vr` 分支以该桌面最终版为基础，加入了 Quest 3／3S 的 Windows 串流模式。启动方式、手柄操作和重新构建步骤见 [串流版说明](Docs/QUEST_VR.md)。
 
@@ -231,9 +231,11 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 ### 制作说明 / Production notes
 
-本版本使用原生绘制的控制面板与纸张 UI，开始页和结局通过 Unity 场景实时渲染。游戏过程中的鬼影保留 AI 生成贴图，代码与设计有 AI 辅助；历史美术资源状态见素材记录。第三方素材沿用各自授权。
+控制面板与手册使用 Unity 原生界面，开场和结局由 Unity 实时渲染。
 
-This version uses native geometry for panels and paper UI, with Unity-rendered scenes for the menu and endings. In-game ghost cutouts remain AI-generated; code and design were AI-assisted. See the asset register for historical artwork. Third-party assets retain their respective licenses.
+Unity renders the panels, handbook, opening and endings in real time.
+
+[素材与制作记录 / Production credits](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
