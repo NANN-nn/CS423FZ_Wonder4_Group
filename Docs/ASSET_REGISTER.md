@@ -38,3 +38,9 @@ It records known origins; it does not assign unverified authorship to supplied f
 
 Supplied recordings are cited by local filename rather than an invented music link.
 Adding a later verified composer/source should update both this register and the report.
+
+## Production credits
+
+Wonder4 report, reference [14] · lin437359-ux, ghost artwork. The game alternates between three AI-generated cutouts in [GhostShadow](../Assets/Resources/GhostShadow) (`Pose_00.png`, `Pose_01.png`, `Pose_02.png`). The team also used AI assistance for code and design.
+
+组报参考文献 [14] 对应游戏中轮换的三张鬼影贴图。贴图由 AI 生成，代码和设计过程中使用了 AI 辅助。第三方资源保留各自的许可条款。
