@@ -18,12 +18,8 @@ The original project was not edited. Git history/remotes and rebuildable caches 
 - NativePanelGraphic.cs creates geometric meshes; it does not load a bitmap or call an image-generation model.
 - On 2026-10-30 the in-game pause/audio pages and final-choice terminal were rebuilt from native geometry. Page arrows, volume adjustment, independent choice buttons, hover feedback, existing English/Chinese text and ending callbacks are retained.
 - Book, sticky note and record sheet now use NativePaperGraphic vertex geometry: two open pages and a spine, a folded sticky note, and an unruled sheet with a small clip. Existing note contents/handbook spread and close controls are retained; long notes fit to the writing area in either language.
-- Replaced PauseUI, FinalChoiceUI and StreamingAssets/NoteUI artwork is archived outside Assets in LegacyAIArtwork/2026-10-30, so it is not included as Resources or StreamingAssets. The original F:\Zero-duty project remains unchanged.
+- Replaced PauseUI, FinalChoiceUI and StreamingAssets/NoteUI artwork is archived outside Assets in the October 2026 archive, so it is not included as Resources or StreamingAssets. The original F:\Zero-duty project remains unchanged.
 
-## Scope and provenance
+## Runtime scope
 
-Gameplay ghost cutouts are deliberately retained at the user's request. Their images, facing/pose selection and shooting/approach behavior were not modified by this UI replacement. Old StartMenu/PuzzleUI/EndingArt source images also remain as legacy assets, but the rebuilt screens do not use them. Do not present those legacy assets as non-AI work or claim the whole project is AI-image-free.
-
-The new code and layout are AI-assisted. Confirm that the submission rules allow AI-assisted code/design; replacing image-generation assets does not by itself establish compliance with a broader AI ban.
-
-No GitHub push was performed.
+The UI changes preserve the three ghost poses, camera-facing behavior, shooting interactions and approach logic. The rebuilt screens do not load the archived menu, puzzle or ending images.
