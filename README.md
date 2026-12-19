@@ -197,7 +197,7 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 Unity draws the panels and handbook and renders the opening and endings in real time. The in-game shadow cycles through three poses.
 
-[鬼影素材来源与开发辅助说明 / Artwork and development credits · Wonder4 report, ref. 14](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
+[素材与制作记录 / Production credits](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
