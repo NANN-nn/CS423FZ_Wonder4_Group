@@ -68,10 +68,10 @@ public sealed class RobotDeskCollection : MonoBehaviour
             Mathf.Clamp(bookBounds.center.z, table.min.z + .14f, table.max.z - .14f));
         facing = bookBounds.center.z < table.center.z ? Vector3.back : Vector3.forward;
 
-        // Copy only mesh and materials, never instantiate a collectible's scripts.
-        // A distinct mesh name also excludes these from automatic prop discovery.
-        displayMesh = Instantiate(sourceMesh.sharedMesh);
-        displayMesh.name = "Collected Robot Display Mesh";
+        // Reuse the imported GPU mesh. A runtime clone of a non-readable mesh
+        // can retain bounds while losing its render data in standalone players.
+        // Display objects are excluded from prop discovery by their owner.
+        displayMesh = sourceMesh.sharedMesh;
         Material[] materials = (Material[])sourceRenderer.sharedMaterials.Clone();
         for (int i = 0; i < materials.Length; i++)
         {
@@ -271,12 +271,10 @@ public sealed class RobotDeskCollection : MonoBehaviour
     {
         if (Application.isPlaying)
         {
-            if (displayMesh != null) Destroy(displayMesh);
             if (eyeMaterial != null) Destroy(eyeMaterial);
         }
         else
         {
-            if (displayMesh != null) DestroyImmediate(displayMesh);
             if (eyeMaterial != null) DestroyImmediate(eyeMaterial);
         }
     }

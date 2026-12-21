@@ -38,13 +38,13 @@ Shader "ZeroDuty/MonitorFault"
             half4 Frag(Varyings input) : SV_Target
             {
                 float tick = floor(_FaultTime * 24);
-                float line = floor(input.uv.y * 130);
-                float band = step(.91, Hash(float2(floor(line / 6), tick)));
+                float scanRow = floor(input.uv.y * 130);
+                float band = step(.91, Hash(float2(floor(scanRow / 6), tick)));
                 float2 uv = input.uv;
-                uv.x = saturate(uv.x + (Hash(float2(line, tick)) - .5) * .06 * band * _CueAmount);
+                uv.x = saturate(uv.x + (Hash(float2(scanRow, tick)) - .5) * .06 * band * _CueAmount);
                 half3 feed = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).rgb;
-                float grain = Hash(float2(floor(uv.x * 320) + tick, line));
-                float stripe = step(.87, Hash(float2(line, tick)));
+                float grain = Hash(float2(floor(uv.x * 320) + tick, scanRow));
+                float stripe = step(.87, Hash(float2(scanRow, tick)));
                 // Gray-white mechanical interference, without a colored wash
                 // or hiding the room the player is trying to inspect.
                 feed *= 1 - .25 * _CueAmount;
