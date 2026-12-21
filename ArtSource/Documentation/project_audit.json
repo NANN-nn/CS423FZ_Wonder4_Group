@@ -1,7 +1,7 @@
 {
   "entry_scene": "Assets/Resources/Scenes/first.unity",
-  "asset_count_excluding_metadata": 832,
-  "bytes_excluding_metadata": 389178938,
+  "asset_count_excluding_metadata": 815,
+  "bytes_excluding_metadata": 365401424,
   "extension_counts": {
     ".anim": 4,
     ".asmdef": 6,
@@ -21,7 +21,7 @@
     ".mp4": 1,
     ".ogg": 17,
     ".otf": 1,
-    ".png": 151,
+    ".png": 134,
     ".prefab": 107,
     ".rendertexture": 4,
     ".shader": 21,

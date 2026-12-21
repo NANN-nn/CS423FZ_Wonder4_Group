@@ -21,6 +21,14 @@
 
 ## 开始体验 / Get started
 
+**Windows 桌面与 PC VR / Windows desktop and PC VR**
+
+从[发布页](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)下载并完整解压 `EndOfShift-Windows-PCVR.zip`，保留同目录下的数据文件。桌面模式运行 `EndOfShift.exe`。PC VR 模式先通过 Quest Link 连接头显，再运行 `Play-VR.cmd`。
+
+Extract the entire `EndOfShift-Windows-PCVR.zip` archive. Run `EndOfShift.exe` for desktop play. For PC VR, connect the headset through Quest Link, set Meta as the active OpenXR runtime and run `Play-VR.cmd`.
+
+**Quest 3 / 3S 独立版 / Standalone**
+
 [Quest 独立版安装与构建 / Quest setup](Docs/QUEST_STANDALONE.md) · [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)
 
 头显独立运行。将 `EndOfShift-Quest.apk` 安装到已开启开发者模式的头显，在应用库的「未知来源」中打开 **End of Shift**。
