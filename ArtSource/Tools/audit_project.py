@@ -45,7 +45,7 @@ def audit(output: Path) -> dict:
         'packages': packages,
         'local_changes': status.splitlines(),
         'source_register': 'Docs/ASSET_REGISTER.md',
-        'ending_presentation': 'Static images and captions; no AI ending/failure videos.',
+        'ending_presentation': 'NativeEndingFilm renders all three outcomes in real time.',
     }
     with (output / 'asset_inventory.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.writer(stream)
