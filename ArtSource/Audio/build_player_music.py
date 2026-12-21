@@ -126,7 +126,8 @@ def compose(index):
                 t = np.arange(int(.08*RATE))/RATE
                 brush = RNG.normal(0, 1, len(t)) * np.exp(-t*65) * np.minimum(t/.006, 1)
                 add(mix, brush, start+(b+.66)*beat, .008, -.3)
-    return save(DEST/'Music'/filename, finish(mix))
+    # Keep optional sketches outside Resources so Unity never bundles them.
+    return save(ROOT/'Library'/'AudioPreviews'/filename, finish(mix))
 
 
 def leak():
