@@ -10,13 +10,72 @@
 ![Unity](https://img.shields.io/badge/Unity-6000.4.10f1-202b33?logo=unity&logoColor=white)
 ![Genre](https://img.shields.io/badge/First_Person-Horror_%26_Puzzles-425e69)
 ![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
-![Delivery](https://img.shields.io/badge/Version-Final_Delivery-8b7050)
 
-[中文介绍](#中文介绍) · [English](#english) · [开始体验 / Play](#开始体验--get-started) · [操作 / Controls](#操作--controls)
+**CS423 · Wonder4** · 项目总览 / Project overview
+
+[下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [启动 / Start](#开始体验--get-started) · [操作 / Controls](#操作--controls) · [中文介绍](#中文介绍) · [English](#english)
 
 ![控制室实机画面 · In-game control room](https://raw.githubusercontent.com/NANN-nn/CS423FZ_Wonder4_Group/final-delivery-native-ui/Docs/media/control-room.png)
 
 </div>
+
+## 开始体验 / Get started
+
+[下载安装包 / Download builds](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [Quest 安装指南 / Quest guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/QUEST_STANDALONE.md) · [串流指南 / Link guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-vr/Docs/QUEST_VR.md)
+
+| 平台 / Platform | 启动方式 / Launch | 源码 / Source |
+| --- | --- | --- |
+| Quest 3 / 3S | 安装 `EndOfShift-Quest.apk`，在「未知来源」打开。Install the APK and launch **End of Shift** from **Unknown Sources**. | [`quest-standalone`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone) |
+| Windows | 解压 `EndOfShift-Windows-PCVR.zip` 后运行 `EndOfShift.exe`。Extract the full ZIP and run the EXE. | [`final-delivery-native-ui`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui) |
+| Windows + Quest Link | 连接头显后运行同一 Windows 包里的 `Play-VR.cmd`。Connect the headset through Link and run the launcher. | [`quest-vr`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr) |
+
+如果拿到课程项目压缩包，请在 `Builds/Quest` 或 `Builds/Windows` 中启动对应版本。用 Unity Hub 打开 `EndOfShift-Unity` 可查看源码。
+
+In the course archive, use `Builds/Quest` or `Builds/Windows` for the builds. Open `EndOfShift-Unity` in Unity Hub to inspect the project. For a Git clone, open the root of the selected branch.
+
+### 从源码运行 / Run from source
+
+`main` 保留早期工程。要复现独立头显版，请使用下面的命令。桌面或串流开发请使用上表对应分支。
+
+The source on `main` is an earlier version. To open the standalone project, install Git LFS and run the following. For desktop or PC VR development, select the corresponding branch above.
+
+```bash
+git lfs install
+git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
+cd End-of-Shift-Quest
+git lfs pull
+```
+
+在 Unity Hub 中以 **6000.4.10f1** 打开项目，进入 `Assets/Resources/Scenes/first.unity`，点击 **Play**。
+
+Open the project in Unity **6000.4.10f1**, load `Assets/Resources/Scenes/first.unity` and press **Play**. Choose **START → CONTINUE**, read the handbook, then sit at the monitors. Switch languages in **Settings → Language**.
+
+## 操作 / Controls
+
+### Quest 手柄 / Quest controllers
+
+| 输入 / Input | 操作 / Action |
+| --- | --- |
+| 左摇杆 / Left stick | 移动，按下重新居中。Move and press to recenter. |
+| 右摇杆 / Right stick | 左右转向，每次 30°。Snap turn by 30°. |
+| 右握键 / Right grip | 拿取物品或操作设备。Pick up an object or interact. |
+| 右扳机 / Right trigger | 点击面板或使用工具。Select a control or use a tool. |
+| B / Y | B 放下，Y 返回或暂停。B drops an item. Y goes back or pauses. |
+
+### 键盘与鼠标 / Keyboard and mouse
+
+| 输入 / Input | 操作 | Action |
+| :--- | :--- | :--- |
+| **W A S D** | 移动 | Move |
+| **鼠标 / Mouse** | 观察 | Look around |
+| **E** | 交互、拿取、阅读 | Interact, pick up, read |
+| **Q** | 放下手持物品 | Put down held items |
+| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment or select a control |
+| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
+| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close the current view or pause |
+
+气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。
+During gas and breaker puzzles, ESC opens pause. Resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
 
 ## 中文介绍
 
@@ -123,71 +182,16 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 
 </details>
 
-## 开始体验 / Get started
-
-[Windows 与 Quest 3 / 3S 下载 · Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [Quest 安装与操作 · Standalone setup](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone)
-
-桌面版与独立头显版共用同一个 Unity 场景。Windows 版解压后运行 `EndOfShift.exe`。Quest 版安装 `EndOfShift-Quest.apk` 后可拔线运行。
-
-Both versions share one Unity scene. Extract the Windows build and run `EndOfShift.exe`, or install `EndOfShift-Quest.apk` on Quest 3 or 3S and play without a PC.
-
-### 桌面工程 / Desktop project
-
-**最终交付版 / Final delivery:** `final-delivery-native-ui`  
-**Unity:** `6000.4.10f1` · **输入 / Input:** 键盘与鼠标 / Keyboard and mouse
-
-仓库提供完整 Unity 源项目，当前通过 Unity 编辑器运行。  
-This repository contains the complete Unity source project. Run the current delivery in the Unity Editor.
-
-### 1 · 下载 / Clone
-
-安装 Git 与 Git LFS，然后执行。部分 Blender 源文件使用 LFS，推荐克隆获取完整文件。  
-Install Git and Git LFS, then run the following. Some Blender sources use LFS; cloning retrieves the complete files.
-
-```bash
-git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
-git lfs pull
-```
-
-### 2 · 打开 / Open
-
-1. Unity Hub 安装 **6000.4.10f1**。  
-   Install **Unity 6000.4.10f1** through Unity Hub.
-2. **添加 → 从磁盘添加项目**，选择 `End-of-Shift-Final` 文件夹。  
-   Choose **Add → Add project from disk**, then select `End-of-Shift-Final`.
-3. 等待导入与编译完成，打开 **`Assets/Resources/Scenes/first.unity`**。  
-   Wait for imports and compilation, then open **`Assets/Resources/Scenes/first.unity`**.
-4. 点击 **▶ Play → START → CONTINUE**，从桌上的员工手册开始。  
-   Click **▶ Play → START → CONTINUE**. Begin with the handbook on the desk.
-
-开始页 **Settings → Language** 可切换中英文，设置会自动保存。  
-Switch between English and Simplified Chinese in **Settings → Language**. Your preference is saved.
-
-## 操作 / Controls
-
-| 输入 / Input | 操作 | Action |
-| :--- | :--- | :--- |
-| **W A S D** | 移动 | Move |
-| **鼠标 / Mouse** | 观察 | Look around |
-| **E** | 交互、拿取、阅读 | Interact, pick up, read |
-| **Q** | 放下手持物品 | Put down held items |
-| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment; operate UI |
-| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
-| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close reading/camera views; otherwise pause |
-
-气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。  
-During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
-
 ## 项目文档 / Documentation
+
+下表链接到 Quest 独立版工程。The links below point to the standalone Quest project.
 
 | 文档 / Path | 内容 / Contents |
 | :--- | :--- |
-| [交付与测试指南 / Delivery guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/final-delivery-native-ui/Docs/DELIVERY_GUIDE.md) | 交接、构建和测试快捷键 / Handover, builds, and test shortcuts (Chinese) |
-| [项目架构 / Project guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/final-delivery-native-ui/Docs/PROJECT_GUIDE.md) | 系统维护入口 / Architecture and maintenance |
-| [原生 UI 改动 / Native UI notes](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/final-delivery-native-ui/NATIVE_UI_README.md) | 界面与实时镜头 / Interfaces and real-time films |
-| [素材记录 / Asset register](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/final-delivery-native-ui/Docs/ASSET_REGISTER.md) · [音频 / Audio](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/final-delivery-native-ui/ArtSource/AUDIO_SOURCES.md) | 素材和字体来源 / Asset and font credits |
+| [交付与测试指南 / Delivery guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/DELIVERY_GUIDE.md) | 交接、构建和测试快捷键 / Handover, builds, and test shortcuts (Chinese) |
+| [项目架构 / Project guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/PROJECT_GUIDE.md) | 系统维护入口 / Architecture and maintenance |
+| [原生 UI 改动 / Native UI notes](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/NATIVE_UI_README.md) | 界面与实时镜头 / Interfaces and real-time films |
+| [素材记录 / Asset register](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md) · [音频 / Audio](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/ArtSource/AUDIO_SOURCES.md) | 素材和字体来源 / Asset and font credits |
 | `Assets/scripts/Gameplay/` | 玩法、界面、双语、音频、结局 / Gameplay, UI, localization, audio, endings |
 | `ArtSource/` | Blender 源文件与工具 / Blender sources and production tools |
 
