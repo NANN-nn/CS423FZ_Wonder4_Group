@@ -1,25 +1,23 @@
-# 夜尽之前 · End of Shift
+# 夜尽之前 · Windows 桌面版 · Desktop
 
-> **最终交付版 / FINAL DELIVERY — 2026-10-30**
->
-> 接收者请使用 **final-delivery-native-ui 分支**。这是独立制作的原生 UI 最终交付版本，原版保留在仓库原分支。交付内容是 **Unity 项目源码与资源，不包含可双击运行的 Windows 安装包**。
+[返回项目首页](../README.md) · [下载 Windows 和 Quest 安装包](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [键鼠操作](#键鼠操作)
 
-## 交付入口与下载
+## 直接运行
 
-**分享地址：<https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui>**
+完整解压 `EndOfShift-Windows-PCVR.zip`，双击 `EndOfShift.exe`。请保留同目录的游戏数据和依赖文件。
 
-仓库：<https://github.com/NANN-nn/CS423FZ_Wonder4_Group> · 分支：`final-delivery-native-ui`
+课程压缩包中的安装文件位于 `Builds/Quest` 和 `Builds/Windows`。如果要在 Unity 中查看课程项目，直接打开 `EndOfShift-Unity`，从下面的「打开项目」开始。
 
-推荐安装 Git 和 Git LFS，按以下命令下载：
+## 从 GitHub 获取源码
 
-```powershell
+当前分支为 [`final-delivery-native-ui`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui)。安装 Git 和 Git LFS 后运行以下命令，确保大型 Blender 源文件一并下载。
+
+```bash
 git lfs install
 git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
 cd End-of-Shift-Final
 git lfs pull
 ```
-
-大型 Blender 源文件使用 Git LFS。GitHub ZIP 下载可能只包含 LFS 指针，优先使用上述方式克隆。私有仓库的接收者需要访问权限。
 
 ## 打开项目
 
@@ -29,7 +27,7 @@ git lfs pull
 4. 打开 **`Assets/Resources/Scenes/first.unity`**，点击顶部 **▶ Play**。
 5. 点击 **START → CONTINUE**，阅读控制室桌上的员工手册，然后查看监控开始值班。
 
-开始页 Settings 可以切换 English／简体中文，设置会自动保存。若需要独立运行程序，在 Unity Build Profiles 中选择 Windows 并将 `first` 加入场景列表，构建到项目外的输出目录；构建后再做目标电脑上的完整试玩。
+在 **Settings → Language** 切换英文或简体中文。如需重新构建，在 Unity Build Profiles 中选择 Windows，把 `first` 加入场景列表，构建到项目外的目录并在目标电脑上试玩。
 
 ## 故事与游戏流程
 
@@ -45,7 +43,7 @@ git lfs pull
 
 可选内容包括五个小机器人收集与桌面展示、食物和饮料、音乐播放器及剧情笔记。
 
-## 操作
+## 键鼠操作
 
 | 输入 | 功能 |
 | --- | --- |
@@ -66,10 +64,10 @@ git lfs pull
 - 电闸、气阀、暂停／音量及最终选择控制器采用原生 UI 几何、可点击控件和实时文字。
 - 书本、便利贴和无格线记录纸使用原生绘制背景，保留双页手册、中英文正文和返回功能。
 - 两个结局及失败画面采用场景网格、材质和相机制作的短镜头，结局黑影使用程序网格。
-- **游戏过程中的射击、超时逼近鬼影，按作者要求保留原来的 AI 生成贴图。本版本不是“全项目零 AI 素材”。**代码与布局亦由 AI 辅助制作。
+- 射击和超时逼近场景使用三张外部鬼影贴图。[来源清单](https://github.com/lin437359-ux/nightfall-dev-notes/blob/fcba80a00261bc3adf7c2bc5325c47e119ef4e72/%E7%B4%A0%E6%9D%90%E6%B8%85%E5%8D%95.csv)将它们标为 AI 生成。
 - 停用的菜单、解谜和结局旧图仍有历史资源保留，不应标注为非 AI 制作。此次替换的暂停、最终控制器与纸张旧图已移至本地 Assets 外归档，不纳入本次提交。
 
-用于禁止任何 AI 素材的场合时，还需进一步处理保留鬼影及历史资源，并核对 AI 辅助代码／设计的要求。
+素材的原始说明、使用位置及小组对编程分工的更正见[制作记录](ASSET_REGISTER.md#production-credits)。
 
 ## 项目结构与交接
 
@@ -80,7 +78,7 @@ git lfs pull
 | `Assets/Resources/` | 运行时资源、字体、音频与历史素材 |
 | `Packages/`、`ProjectSettings/` | Unity 依赖与配置 |
 | `ArtSource/` | Blender 源文件、素材来源、制作工具 |
-| `Docs/` | 原项目维护和素材记录；UI 状态以本 README 为准 |
+| `Docs/` | 构建、测试、维护与素材记录 |
 | `NATIVE_UI_README.md` | 原生 UI 副本的详细改动记录 |
 
 Library、Temp、Logs、本机设置和本地旧图归档不提交。本项目源码不等同于已构建的游戏安装包。
@@ -104,4 +102,3 @@ Library、Temp、Logs、本机设置和本地旧图归档不提交。本项目�
 ## 授权与来源
 
 音频来源见 [`ArtSource/AUDIO_SOURCES.md`](../ArtSource/AUDIO_SOURCES.md)，综合记录见 [`Docs/ASSET_REGISTER.md`](ASSET_REGISTER.md)。字体授权随资源保留。第三方模型、音频和字体分别遵守各自授权；仓库上传不代表为所有素材授予统一再分发许可。
-

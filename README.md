@@ -1,47 +1,3 @@
-# 最终版本协作入口
-
-**请以 `final-delivery-native-ui` 分支作为最终版本，并在此分支上修改中英文。**
-
-本分支是采用原生界面的 Windows 桌面交付版。本次同步包含最终 Windows 导出时使用的机器人陈列修复，以及监控故障着色器修复，游戏名称与全屏设置同步最终导出配置。五个机器人集齐后会在员工手册桌上显示，并播放展示镜头。
-
-## 获取这一版
-
-```bash
-git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
-git lfs pull
-```
-
-已有克隆请先提交自己的修改，再切换到 `final-delivery-native-ui` 并执行 `git pull --ff-only` 与 `git lfs pull`。通过 Unity 6000.4.10f1 打开项目，在 `Assets/Resources/Scenes/first.unity` 进入 Play。
-
-## 修改中英文的位置
-
-| 需要修改的内容 | 文件 |
-| --- | --- |
-| 中文翻译与英文源句对应表 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
-| 英文员工手册、编号笔记和便签正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
-| 英文流程心里话和阶段提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
-| 开始页与介绍页英文源句 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
-| 结局和失败字幕英文源句 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
-| 最终控制器选择前的英文心里话 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
-
-只改中文时，修改 `StationLanguageCatalog.Chinese` 中对应项的中文值。改英文时，同步修改显示该句的源脚本及词典左侧的英文键，保持完全一致。句子使用整段匹配，空格、换行和标点也属于匹配内容。保留 `\n` 换行、`\f` 左右页分隔和富文本标签的用途。新增显示文字使用 `StationLocalization.Set` 接入语言绑定。
-
-完成后在 Settings 中来回切换中文和英文，检查手册双页、其他纸张、心里话、菜单及结局的显示和排版。Windows 构建验证之外，Unity 编辑器可在进入值班、站立且关闭其他界面时按 **F11** 一键测试五机器人展示。
-
-## 本次同步的最终修复
-
-- `RobotDeskCollection` 复用导入的 GPU 网格，解决独立运行程序中复制不可读网格导致陈列机器人不可见的问题，并正确保留共享网格生命周期。
-- `OptionalPropInteraction` 自动发现道具时排除桌面陈列副本，防止再次收集。
-- `MonitorFault.shader` 将局部变量改为 `scanRow`，修复着色器编译兼容问题。
-- 该机器人修复与 2026-11-05 Windows 最终导出源文件对应。当时的构建成功，日志记录五个陈列对象均已启用。本次同步另复核现有五组规则测试。
-
-**English handoff** — This is the final native UI delivery branch. Use `final-delivery-native-ui` for Chinese and English copy edits. It includes the standalone-player robot display fix. When changing an English source string, update the matching dictionary key in `StationLanguageCatalog.cs` as well. Check both languages in Unity after editing.
-
----
-
-
 <div align="center">
 
 # 夜尽之前
@@ -54,13 +10,56 @@ git lfs pull
 ![Unity](https://img.shields.io/badge/Unity-6000.4.10f1-202b33?logo=unity&logoColor=white)
 ![Genre](https://img.shields.io/badge/First_Person-Horror_%26_Puzzles-425e69)
 ![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
-![Delivery](https://img.shields.io/badge/Version-Final_Delivery-8b7050)
 
-[中文介绍](#中文介绍) · [English](#english) · [开始体验 / Play](#开始体验--get-started) · [操作 / Controls](#操作--controls)
+**CS423 · Wonder4** · Windows 桌面版 · Desktop
+
+[下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [启动 / Start](#开始体验--get-started) · [操作 / Controls](#操作--controls) · [中文介绍](#中文介绍) · [English](#english)
 
 ![控制室实机画面 · In-game control room](Docs/media/control-room.png)
 
 </div>
+
+## 开始体验 / Get started
+
+[桌面构建与测试 / Desktop build](Docs/DELIVERY_GUIDE.md) · [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)
+
+完整解压 `EndOfShift-Windows-PCVR.zip`，双击 `EndOfShift.exe`。请保留同目录的游戏数据和依赖文件。
+
+Extract the full Windows ZIP and run `EndOfShift.exe` with the data folder and libraries beside it. Use the keyboard and mouse.
+
+[项目总览 / Project overview](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/main) · [Quest 3 / 3S 独立版 · Standalone](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone) · [Windows 串流版 · PC VR](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr)
+
+### Unity 项目 / Unity project
+
+用 Git LFS 克隆 `final-delivery-native-ui`。课程压缩包里的统一工程位于 `EndOfShift-Unity`。
+
+Clone `final-delivery-native-ui` with Git LFS. The course archive contains the combined project in `EndOfShift-Unity`.
+
+```bash
+git lfs install
+git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
+cd End-of-Shift-Final
+git lfs pull
+```
+
+在 Unity Hub 中使用 **6000.4.10f1**。打开 `Assets/Resources/Scenes/first.unity` 并点击 **Play**。选择 **START → CONTINUE**，阅读手册后坐到监控前。
+
+Open the project in Unity **6000.4.10f1**, load `Assets/Resources/Scenes/first.unity` and press **Play**. Choose **START → CONTINUE**, read the handbook, then sit at the monitors. Switch languages in **Settings → Language**.
+
+## 操作 / Controls
+
+| 输入 / Input | 操作 | Action |
+| :--- | :--- | :--- |
+| **W A S D** | 移动 | Move |
+| **鼠标 / Mouse** | 观察 | Look around |
+| **E** | 交互、拿取、阅读 | Interact, pick up, read |
+| **Q** | 放下手持物品 | Put down held items |
+| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment or select a control |
+| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
+| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close the current view or pause |
+
+气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。
+During gas and breaker puzzles, ESC opens pause. Resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
 
 ## 中文介绍
 
@@ -167,56 +166,34 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 
 </details>
 
-## 开始体验 / Get started
-
-**最终交付版 / Final delivery:** `final-delivery-native-ui`  
-**Unity:** `6000.4.10f1` · **输入 / Input:** 键盘与鼠标 / Keyboard and mouse
-
-仓库提供完整 Unity 源项目，当前通过 Unity 编辑器运行。  
-This repository contains the complete Unity source project. Run the current delivery in the Unity Editor.
-
-### 1 · 下载 / Clone
-
-安装 Git 与 Git LFS，然后执行。部分 Blender 源文件使用 LFS，推荐克隆获取完整文件。  
-Install Git and Git LFS, then run the following. Some Blender sources use LFS; cloning retrieves the complete files.
-
-```bash
-git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
-git lfs pull
-```
-
-### 2 · 打开 / Open
-
-1. Unity Hub 安装 **6000.4.10f1**。  
-   Install **Unity 6000.4.10f1** through Unity Hub.
-2. **添加 → 从磁盘添加项目**，选择 `End-of-Shift-Final` 文件夹。  
-   Choose **Add → Add project from disk**, then select `End-of-Shift-Final`.
-3. 等待导入与编译完成，打开 **`Assets/Resources/Scenes/first.unity`**。  
-   Wait for imports and compilation, then open **`Assets/Resources/Scenes/first.unity`**.
-4. 点击 **▶ Play → START → CONTINUE**，从桌上的员工手册开始。  
-   Click **▶ Play → START → CONTINUE**. Begin with the handbook on the desk.
-
-开始页 **Settings → Language** 可切换中英文，设置会自动保存。  
-Switch between English and Simplified Chinese in **Settings → Language**. Your preference is saved.
-
-## 操作 / Controls
-
-| 输入 / Input | 操作 | Action |
-| :--- | :--- | :--- |
-| **W A S D** | 移动 | Move |
-| **鼠标 / Mouse** | 观察 | Look around |
-| **E** | 交互、拿取、阅读 | Interact, pick up, read |
-| **Q** | 放下手持物品 | Put down held items |
-| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment; operate UI |
-| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
-| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close reading/camera views; otherwise pause |
-
-气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。  
-During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
-
 ## 项目文档 / Documentation
+
+<details>
+<summary>中英文文案和验证记录 / Localization and test notes</summary>
+
+## 修改中英文的位置
+
+| 需要修改的内容 | 文件 |
+| --- | --- |
+| 中文翻译与英文源句对应表 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
+| 英文员工手册、编号笔记和便签正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
+| 英文流程心里话和阶段提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
+| 开始页与介绍页英文源句 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
+| 结局和失败字幕英文源句 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
+| 最终控制器选择前的英文心里话 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+
+只改中文时，修改 `StationLanguageCatalog.Chinese` 中对应项的中文值。改英文时，同步修改显示该句的源脚本及词典左侧的英文键，保持完全一致。句子使用整段匹配，空格、换行和标点也属于匹配内容。保留 `\n` 换行、`\f` 左右页分隔和富文本标签的用途。新增显示文字使用 `StationLocalization.Set` 接入语言绑定。
+
+完成后在 Settings 中来回切换中文和英文，检查手册双页、其他纸张、心里话、菜单及结局的显示和排版。Windows 构建验证之外，Unity 编辑器可在进入值班、站立且关闭其他界面时按 **F11** 一键测试五机器人展示。
+
+## 桌面版修复记录
+
+- `RobotDeskCollection` 复用导入的 GPU 网格，解决独立运行程序中复制不可读网格导致陈列机器人不可见的问题，并正确保留共享网格生命周期。
+- `OptionalPropInteraction` 自动发现道具时排除桌面陈列副本，防止再次收集。
+- `MonitorFault.shader` 将局部变量改为 `scanRow`，修复着色器编译兼容问题。
+- 该机器人修复与 2026-11-05 Windows 最终导出源文件对应。当时的构建成功，日志记录五个陈列对象均已启用。本次同步另复核现有五组规则测试。
+
+</details>
 
 | 文档 / Path | 内容 / Contents |
 | :--- | :--- |
@@ -233,7 +210,7 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 Unity draws the panels and handbook and renders the opening and endings in real time. The in-game shadow cycles through three poses.
 
-[素材与制作记录 / Production credits](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
+[素材与制作记录 / Production credits](Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
