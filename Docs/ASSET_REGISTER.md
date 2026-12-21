@@ -9,14 +9,17 @@ It records known origins; it does not assign unverified authorship to supplied f
 | Twelve prop collections | `ArtSource/Props_v1/ZeroDuty_Props_v1.blend`, `build_props.py`; `Assets/Resources/ZeroHourAssets/Props_v1` | Editable frames, open/closed books, clipboard, papers, food and robot; FBX export plus material manifest. |
 | Reference photographs | `ArtSource/Props_v1/Textures/CAM_*_Normal.png` | Saved Unity normal-state camera captures; static textures on wall props. |
 | Ghost sources | `ArtSource/GhostSpirit/Ghost Spirit Shader.blend`, `render_frames.py`; `Resources/GhostSpirit`, `Resources/GhostShadow` | Supplied Blender source plus rendered frames; current runtime uses shadow pose cutouts. No public origin URL is recorded for the supplied Blender file. |
-| Menu and UI | `NativeMenuAtmosphere`, `NativeInterfaceParts`, `NativePanelGraphic`, `NativePaperGraphic`, `PuzzlePanelSkin` | Current delivery uses a live control-room camera and native geometry for panels, buttons and paper. Replaced PauseUI/FinalChoiceUI/NoteUI images are archived locally outside Assets. Old StartMenu/PuzzleUI images remain as unused historical assets. |
+| Menu and UI | `NativeMenuAtmosphere`, `NativeInterfaceParts`, `NativePanelGraphic`, `NativePaperGraphic`, `PuzzlePanelSkin` | The menu uses a live control-room camera. Unity draws the panels, buttons and paper. The menu title still uses the Rajdhani font in `Resources/StartMenu/Fonts`. |
 | Result presentation | `NativeEndingFilm`, `NativeShadowActor`, `ShiftEndingScreen` | Real-time scene films with a procedural mesh shadow. The three legacy result images have been removed from Resources. |
 | README screenshots | `Docs/media` | Actual Unity captures of the delivery version, copied from local QA outputs. No new AI illustrations were generated for the README. |
-| Background music and environment recordings | `Resources/Monitor/Audio/Music/MUS_*.ogg`, `Enviroment/ENV_*.ogg` | Existing project audio. Active bed: `MUS_Explore.ogg`. No composer or public source URL is stored in the current source ledger. |
-| User-supplied clips | `Player_04_UserMusic.wav`, `SFX_AnomalyAlarm_User.wav`, `SFX_MusicButton_User.wav` | Supplied as `10月15日.wav`, `10月12日.wav`, `10月12日(1).wav`; see `ArtSource/AUDIO_SOURCES.md`. |
+| Music | `Resources/Monitor/Audio/Music` | The group report [12] and Ruizhe Lu’s individual report credit him with the shared menu and exploration theme (`MUS_Explore`) and the three ending tracks (`MUS_TrueEnding`, `MUS_NormalEnding`, `MUS_BadEnding`). The separate `MUS_MainMenu` file is an older track. |
+| Environment | `Resources/Monitor/Audio/Enviroment` | Epidemic Sound. The file tags identify factory crane movement (`ENV_MachineNoise`), radio tuning (`ENV_RadioNoise`), howling wind (`ENV_Wind`) and underground boiler room ambience (`ENV_GreenhouseRoomtone`). Report [22] covers the first three. |
+| Interface cues | `Resources/Monitor/Audio/Interactive` | Report [23] credits Ruizhe Lu for `UI_Select`, `UI_Confirm` and `UI_Back`. The director also calls `SwitchCamera`, `BigRedButton` and `PageFlip`. The project records do not identify separate authors for those three files. |
+| User-supplied clips | `Player_04_UserMusic.wav`, `SFX_AnomalyAlarm_User.wav`, `SFX_MusicButton_User.wav` | The group report [13] credits Ruizhe Lu for these clips. Supplied as `10月15日.wav`, `10月12日.wav`, `10月12日(1).wav`; see `ArtSource/AUDIO_SOURCES.md`. |
 | Interaction recordings | `SFX_FoodChew_CC0.mp3`, `SFX_DrinkSip_CC0.mp3`, `SFX_GhostHit_CC0.mp3` | Freesound source pages linked below; project records identify these as CC0 recordings. |
 | Generated sounds | `ShiftInteractionSounds.cs`, `ArtSource/Audio/*.py` | Runtime tones/impacts, tension bed, leak loop and final flicker. Optional music sketches stay outside Resources. |
 | Fonts | `Resources/StartMenu/Fonts`, `Resources/NoteFonts`, `Resources/Localization` | Rajdhani, Patrick Hand, Kalam and Noto Sans SC; retain the bundled OFL files and font-source notes. |
+| Monitor font | `Resources/Monitor/UI/ChangBanDianSong-12.ttf` | ChangBanDianSong 12. The embedded font credits name [yzdnn](https://github.com/yzdnn) and Keitarou Hiraki, Font Silo. The font lists the SIL Open Font License 1.1. |
 | Runtime code and engine packages | `Assets/scripts`, `Packages/manifest.json`, `packages-lock.json` | Project gameplay implementation and versioned Unity package dependencies; engine/package API documentation below. |
 
 ## Public references
@@ -35,9 +38,6 @@ It records known origins; it does not assign unverified authorship to supplied f
 - Patrick Hand: https://github.com/google/fonts/tree/main/ofl/patrickhand
 - Kalam: https://github.com/google/fonts/tree/main/ofl/kalam
 - Noto CJK: https://github.com/notofonts/noto-cjk
-
-Supplied recordings are cited by local filename rather than an invented music link.
-Adding a later verified composer/source should update both this register and the report.
 
 ## Production credits
 

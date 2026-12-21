@@ -312,23 +312,10 @@ Assets/Resources/NoteFonts/Kalam/Kalam-Regular.ttf,.ttf,427360,True
 Assets/Resources/NoteFonts/Kalam/OFL.txt,.txt,4373,True
 Assets/Resources/NoteFonts/PatrickHand/OFL.txt,.txt,4376,True
 Assets/Resources/NoteFonts/PatrickHand/PatrickHand-Regular.ttf,.ttf,214772,True
-Assets/Resources/PuzzleUI/CircuitPanelBase.png,.png,1642979,True
-Assets/Resources/PuzzleUI/GasPanel.png,.png,1676503,True
-Assets/Resources/PuzzleUI/GasShuttle.png,.png,1670696,True
-Assets/Resources/PuzzleUI/PowerLeverUp.png,.png,1007443,True
-Assets/Resources/PuzzleUI/PowerPanelBase.png,.png,1726262,True
 Assets/Resources/Scenes/SampleScene.unity,.unity,30569,True
 Assets/Resources/Scenes/first.unity,.unity,7425799,True
-Assets/Resources/StartMenu/Backdrop-Clean-v1.png,.png,1541362,True
-Assets/Resources/StartMenu/Backdrop-v1.png,.png,1545317,True
-Assets/Resources/StartMenu/Chair-Foreground-v1.png,.png,253587,True
-Assets/Resources/StartMenu/Feeds/Feed-01-v1.png,.png,1666447,True
-Assets/Resources/StartMenu/Feeds/Feed-02-v1.png,.png,1530894,True
-Assets/Resources/StartMenu/Feeds/Feed-03-v1.png,.png,1678424,True
 Assets/Resources/StartMenu/Fonts/OFL.txt,.txt,4373,True
 Assets/Resources/StartMenu/Fonts/Rajdhani-Bold.ttf,.ttf,400680,True
-Assets/Resources/StartMenu/Introduction-v1.png,.png,1684892,True
-Assets/Resources/StartMenu/Mug-Foreground-v1.png,.png,71804,True
 Assets/Resources/SteamSoftAlpha.mat,.mat,2656,True
 Assets/Resources/ZeroHourAssets/CCTVReference/Materials/CAM_01_Normal.mat,.mat,1986,True
 Assets/Resources/ZeroHourAssets/CCTVReference/Materials/CAM_02_Normal.mat,.mat,1627,True
@@ -699,10 +686,6 @@ Assets/Settings/PC_RPAsset.asset,.asset,4709,True
 Assets/Settings/PC_Renderer.asset,.asset,3439,True
 Assets/Settings/SampleSceneProfile.asset,.asset,3703,True
 Assets/Settings/UniversalRenderPipelineGlobalSettings.asset,.asset,26401,True
-Assets/StreamingAssets/PuzzleUI/GasPanel.png,.png,1676503,True
-Assets/StreamingAssets/PuzzleUI/GasShuttle.png,.png,1670696,True
-Assets/StreamingAssets/PuzzleUI/PowerLeverUp.png,.png,1007443,True
-Assets/StreamingAssets/PuzzleUI/PowerPanelBase.png,.png,1726262,True
 Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt,.txt,4469,True
 Assets/TextMesh Pro/Fonts/LiberationSans.ttf,.ttf,350200,True
 Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat,.mat,2975,True
