@@ -64606,7 +64606,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0e7c8f24eb4a6a98ee31555d4c20db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShortMusicPlayer
-  previewTrack: 0
   musicClip: {fileID: 0}
   volume: 0.584
   audibleDistance: 7
