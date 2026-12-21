@@ -109,6 +109,12 @@ public sealed class DisposalDirectionCue : MonoBehaviour
 
     private void UpdateMarker(Camera view, Vector3 position)
     {
+        if (StationVr.Active)
+        {
+            StationVr.PlaceWorldMarker(markerCanvas, marker, position);
+            chevron.localRotation = Quaternion.identity;
+            return;
+        }
         RectTransform canvasRect = markerCanvas.transform as RectTransform;
         Vector3 screen = view.WorldToScreenPoint(position);
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screen, null, out Vector2 point);

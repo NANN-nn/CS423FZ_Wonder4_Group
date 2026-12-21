@@ -36,7 +36,9 @@ public class playerController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         Vector2 input = Vector2.zero;
         bool sprint = false;
-        if (Application.isFocused && keyboard != null)
+        if (StationVr.Active)
+            input = StationVr.Move.magnitude > .2f ? StationVr.Move : Vector2.zero;
+        else if (Application.isFocused && keyboard != null)
         {
             input.x = (keyboard.dKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed ? 1f : 0f);
             input.y = (keyboard.wKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed ? 1f : 0f);
@@ -44,10 +46,10 @@ public class playerController : MonoBehaviour
         }
         input = Vector2.ClampMagnitude(input, 1f);
         // Always move relative to the character, independently of camera pitch or shake.
-        Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+        Vector3 forward = Vector3.ProjectOnPlane(StationVr.MovementForward(transform), Vector3.up).normalized;
         if (forward.sqrMagnitude < 0.001f) forward = transform.forward;
         Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
-        Vector3 velocity = (forward * input.y + right * input.x) * (sprint ? sprintSpeed : walkSpeed);
+        Vector3 velocity = (forward * input.y + right * input.x) * (StationVr.Active ? Mathf.Min(walkSpeed, 1.55f) : sprint ? sprintSpeed : walkSpeed);
         if (controller.isGrounded && verticalSpeed < 0f) verticalSpeed = -2f;
         verticalSpeed -= gravity * Time.deltaTime;
         Vector3 before = transform.position;

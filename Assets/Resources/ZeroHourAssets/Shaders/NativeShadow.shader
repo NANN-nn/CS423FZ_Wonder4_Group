@@ -13,8 +13,8 @@ Shader "EndOfShift/Native Shadow"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            struct Attributes { float4 positionOS:POSITION; float3 normalOS:NORMAL; };
-            struct Varyings { float4 positionCS:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; };
+            struct Attributes { UNITY_VERTEX_INPUT_INSTANCE_ID  float4 positionOS:POSITION; float3 normalOS:NORMAL; };
+            struct Varyings { UNITY_VERTEX_OUTPUT_STEREO  float4 positionCS:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; };
             CBUFFER_START(UnityPerMaterial)
             float _FilmTime;
             float _FloorHeight;
@@ -22,7 +22,7 @@ Shader "EndOfShift/Native Shadow"
             Varyings Vert(Attributes input)
             {
                 Varyings o;
-                o.world=TransformObjectToWorld(input.positionOS.xyz);
+                UNITY_SETUP_INSTANCE_ID(input); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); o.world=TransformObjectToWorld(input.positionOS.xyz);
                 float ripple=sin(o.world.y*17+_FilmTime*2)*sin(o.world.z*23+o.world.x*31)*.006;
                 o.world+=TransformObjectToWorldNormal(input.normalOS)*ripple;
                 o.positionCS=TransformWorldToHClip(o.world);

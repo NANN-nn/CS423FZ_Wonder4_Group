@@ -128,17 +128,17 @@ public class MonitorViewManager : MonoBehaviour
             return;
         }
         Keyboard keyboard = Keyboard.current;
-        if (Application.isFocused && keyboard != null && Time.frameCount != entryFrame)
+        if (StationVr.InputFocused && Time.frameCount != entryFrame)
         {
             // Consume only one action per frame so Escape never skips the overview.
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            if (StationVr.Active ? StationVr.BackPressed : keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 escapeHandledFrame = Time.frameCount;
                 if (IsFocused) { Mode = ViewMode.Overview; FocusedIndex = -1; focusedScreen = null; }
                 else EndSession();
             }
         }
-        if (IsSeated) UpdateView();
+        if (IsSeated && !StationVr.Active) UpdateView();
     }
 
     private void Focus(int index)

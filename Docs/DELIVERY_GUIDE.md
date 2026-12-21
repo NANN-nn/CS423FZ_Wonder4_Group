@@ -1,33 +1,33 @@
-# 夜尽之前 · Windows 桌面版 · Desktop
+# 夜尽之前 · Quest 3 / 3S 独立版 · Standalone
 
-[返回项目首页](../README.md) · [下载 Windows 和 Quest 安装包](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [键鼠操作](#键鼠操作)
+[返回项目首页](../README.md) · [下载 Windows 和 Quest 安装包](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [独立版安装、手柄操作及 Android 构建](QUEST_STANDALONE.md)
 
 ## 直接运行
 
-完整解压 `EndOfShift-Windows-PCVR.zip`，双击 `EndOfShift.exe`。请保留同目录的游戏数据和依赖文件。
+头显独立运行。将 `EndOfShift-Quest.apk` 安装到已开启开发者模式的头显，在应用库的「未知来源」中打开 **End of Shift**。
 
 课程压缩包中的安装文件位于 `Builds/Quest` 和 `Builds/Windows`。如果要在 Unity 中查看课程项目，直接打开 `EndOfShift-Unity`，从下面的「打开项目」开始。
 
 ## 从 GitHub 获取源码
 
-当前分支为 [`final-delivery-native-ui`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui)。安装 Git 和 Git LFS 后运行以下命令，确保大型 Blender 源文件一并下载。
+当前分支为 [`quest-standalone`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone)。安装 Git 和 Git LFS 后运行以下命令，确保大型 Blender 源文件一并下载。
 
 ```bash
 git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
+git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
+cd End-of-Shift-Quest
 git lfs pull
 ```
 
 ## 打开项目
 
 1. 安装 **Unity 6000.4.10f1（Unity 6.4）**，版本以 `ProjectSettings/ProjectVersion.txt` 为准。
-2. Unity Hub → 添加／从磁盘添加项目，选择下载的 `End-of-Shift-Final` 文件夹。
+2. Unity Hub → 添加／从磁盘添加项目，选择下载的 `End-of-Shift-Quest` 文件夹。
 3. 等待资源导入、依赖安装与脚本编译完成。首次打开会生成 Library 缓存。
 4. 打开 **`Assets/Resources/Scenes/first.unity`**，点击顶部 **▶ Play**。
 5. 点击 **START → CONTINUE**，阅读控制室桌上的员工手册，然后查看监控开始值班。
 
-在 **Settings → Language** 切换英文或简体中文。如需重新构建，在 Unity Build Profiles 中选择 Windows，把 `first` 加入场景列表，构建到项目外的目录并在目标电脑上试玩。
+在 **Settings → Language** 切换英文或简体中文。需要导出 APK 时，先在 Unity Hub 安装 Android Build Support、SDK & NDK Tools 和 OpenJDK，按[独立版构建说明](QUEST_STANDALONE.md#重新构建)导出。
 
 ## 故事与游戏流程
 

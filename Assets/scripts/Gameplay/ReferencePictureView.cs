@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-70)]
 [DisallowMultipleComponent]
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer), typeof(BoxCollider))]
-public class ReferencePictureView : MonoBehaviour
+public class ReferencePictureView : MonoBehaviour, IPlayerInteractable
 {
     private const string OutageSignal = "ghost_interlude_complete";
     private const string RestoreSignal = "power_restored";
@@ -112,6 +112,16 @@ public class ReferencePictureView : MonoBehaviour
         }
     }
 
+    public string InteractionPrompt => "Inspect reference photograph";
+
+    public bool CanInteract(PlayerInteractor actor) => StationVr.Active && actor != null
+        && isActiveAndEnabled && MonitorViewManager.ActiveSession == null;
+
+    public void Interact(PlayerInteractor actor)
+    {
+        if (CanInteract(actor)) GameplaySignals.Instance?.Raise("reference_picture_viewed");
+    }
+
     public bool IsAimedAt(Camera camera)
     {
         if (!isActiveAndEnabled || camera == null || ActiveView != null
@@ -142,7 +152,7 @@ public class ReferencePictureView : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isFocused) return;
+        if (StationVr.Active || !Application.isFocused) return;
         if (ActiveView == this)
         {
             if (!returning && (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame

@@ -67,8 +67,8 @@ public class ScannerTool : MonoBehaviour
 
         Mouse mouse = Mouse.current;
         bool charging = item.IsHeld && item.Owner != null && item.Owner.InputEnabled
-            && MonitorViewManager.ActiveSession == null && Application.isFocused
-            && mouse != null && mouse.leftButton.isPressed;
+            && MonitorViewManager.ActiveSession == null && StationVr.InputFocused
+            && (StationVr.Active ? StationVr.UseHeld && !StationVr.PointerOverUi : mouse != null && mouse.leftButton.isPressed);
         ScannableAnomaly nearby = item.IsHeld && MonitorViewManager.ActiveSession == null
             ? FindNearbyAnomaly() : null;
         if (charging != wasCharging)
@@ -111,7 +111,7 @@ public class ScannerTool : MonoBehaviour
     private ScannableAnomaly FindNearbyAnomaly()
     {
         Camera view = item.Owner != null ? item.Owner.InteractionCamera : null;
-        if (view == null) return null;
+        if (view == null || !StationVr.AimAvailable) return null;
         int count = Physics.OverlapSphereNonAlloc(transform.position,
             Mathf.Max(scanRadius, minimumWarningRadius), results,
             scanLayers, QueryTriggerInteraction.Collide);
@@ -119,7 +119,7 @@ public class ScannerTool : MonoBehaviour
         {
             ScannableAnomaly anomaly = results[i].GetComponentInParent<ScannableAnomaly>();
             if (anomaly == null || anomaly.Revealed || !anomaly.CanDetect) continue;
-            Vector3 screen = view.WorldToViewportPoint(results[i].bounds.center);
+            Vector3 screen = StationVr.AimViewport(view, results[i].bounds.center);
             if (screen.z <= 0f || Mathf.Abs(screen.x - 0.5f) > horizontalAimTolerance ||
                 Mathf.Abs(screen.y - 0.5f) > verticalAimTolerance) continue;
             return anomaly;
@@ -197,7 +197,8 @@ public class ScannerTool : MonoBehaviour
             RemoveOverlayCamera();
             return;
         }
-        EnsureOverlayCamera();
+        if (StationVr.Active) RemoveOverlayCamera();
+        else EnsureOverlayCamera();
         transform.localRotation = Quaternion.Euler(item.HeldLocalEulerAngles + heldPoseEuler);
         CenterVisibleScanner();
         if (overlayCamera != null && worldCamera != null)

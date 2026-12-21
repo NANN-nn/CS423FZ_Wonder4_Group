@@ -11,7 +11,7 @@
 ![Genre](https://img.shields.io/badge/First_Person-Horror_%26_Puzzles-425e69)
 ![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
 
-**CS423 · Wonder4** · Windows 桌面版 · Desktop
+**CS423 · Wonder4** · Quest 3 / 3S 独立版 · Standalone
 
 [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [启动 / Start](#开始体验--get-started) · [操作 / Controls](#操作--controls) · [中文介绍](#中文介绍) · [English](#english)
 
@@ -21,24 +21,24 @@
 
 ## 开始体验 / Get started
 
-[桌面构建与测试 / Desktop build](Docs/DELIVERY_GUIDE.md) · [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)
+[Quest 独立版安装与构建 / Quest setup](Docs/QUEST_STANDALONE.md) · [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)
 
-完整解压 `EndOfShift-Windows-PCVR.zip`，双击 `EndOfShift.exe`。请保留同目录的游戏数据和依赖文件。
+头显独立运行。将 `EndOfShift-Quest.apk` 安装到已开启开发者模式的头显，在应用库的「未知来源」中打开 **End of Shift**。
 
-Extract the full Windows ZIP and run `EndOfShift.exe` with the data folder and libraries beside it. Use the keyboard and mouse.
+Enable developer mode on a Quest 3 or 3S, then install the APK with Meta Quest Developer Hub or ADB. Open **End of Shift** under **Unknown Sources**. You can disconnect the USB cable after installation.
 
-[项目总览 / Project overview](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/main) · [Quest 3 / 3S 独立版 · Standalone](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone) · [Windows 串流版 · PC VR](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr)
+[项目总览 / Project overview](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/main) · [Windows 串流版 · PC VR](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr) · [Windows 桌面版 · Desktop](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui)
 
 ### Unity 项目 / Unity project
 
-用 Git LFS 克隆 `final-delivery-native-ui`。课程压缩包里的统一工程位于 `EndOfShift-Unity`。
+用 Git LFS 克隆 `quest-standalone`。课程压缩包里的统一工程位于 `EndOfShift-Unity`。
 
-Clone `final-delivery-native-ui` with Git LFS. The course archive contains the combined project in `EndOfShift-Unity`.
+Clone `quest-standalone` with Git LFS. The course archive contains the combined project in `EndOfShift-Unity`.
 
 ```bash
 git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
+git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
+cd End-of-Shift-Quest
 git lfs pull
 ```
 
@@ -46,7 +46,39 @@ git lfs pull
 
 Open the project in Unity **6000.4.10f1**, load `Assets/Resources/Scenes/first.unity` and press **Play**. Choose **START → CONTINUE**, read the handbook, then sit at the monitors. Switch languages in **Settings → Language**.
 
+### 安装到 Quest 3／3S
+
+1. 为头显开启开发者模式，用 USB 数据线接到电脑，在头显里允许 USB 调试。[Meta 官方步骤](https://developers.meta.com/vr/documentation/android-apps/enable-developer-mode/)
+2. 在 APK 所在目录运行下面两行。第一行列出设备，显示 `device` 后再执行第二行。也可以用 Meta Quest Developer Hub 安装同一个 APK。
+
+   ```powershell
+   adb devices
+   adb install -r .\EndOfShift-Quest.apk
+   ```
+
+3. 戴上头显，在应用库的 **未知来源 / Unknown Sources** 里打开 **End of Shift**。安装完成后可以拔线。
+
+转头或探身查看环境，左摇杆移动，右摇杆分段转向。用右手柄瞄准，青色圆环亮起时可以操作。右扳机点击面板或使用工具，右握键拿取或操作近处物品，右手 B 放下，左手 Y 返回或暂停。气阀按住扳机加压，松开减压。
+
+![独立版气阀与手柄射线的 Unity 移动端画质预览](Docs/media/quest-standalone-preview.png)
+
+在 Unity Hub 安装 Android Build Support、SDK & NDK Tools 和 OpenJDK 后可以重新构建 APK。
+
+Choose Android Build Support, SDK & NDK Tools and OpenJDK in Unity Hub to rebuild the APK. For a desktop preview, open the scene in Unity and press Play.
+
 ## 操作 / Controls
+
+### Quest 手柄 / Quest controllers
+
+| 输入 / Input | 操作 / Action |
+| --- | --- |
+| 左摇杆 / Left stick | 移动，按下重新居中。Move and press to recenter. |
+| 右摇杆 / Right stick | 左右转向，每次 30°。Snap turn by 30°. |
+| 右握键 / Right grip | 拿取物品或操作设备。Pick up an object or interact. |
+| 右扳机 / Right trigger | 点击面板或使用工具。Select a control or use a tool. |
+| B / Y | B 放下，Y 返回或暂停。B drops an item. Y goes back or pauses. |
+
+### 键盘与鼠标 / Keyboard and mouse
 
 | 输入 / Input | 操作 | Action |
 | :--- | :--- | :--- |
@@ -171,27 +203,26 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 <details>
 <summary>中英文文案和验证记录 / Localization and test notes</summary>
 
-## 修改中英文的位置
+## 修改游戏中英文
 
-| 需要修改的内容 | 文件 |
+| 内容 | 文件 |
 | --- | --- |
-| 中文翻译与英文源句对应表 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
-| 英文员工手册、编号笔记和便签正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
-| 英文流程心里话和阶段提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
-| 开始页与介绍页英文源句 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
-| 结局和失败字幕英文源句 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
-| 最终控制器选择前的英文心里话 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+| 中文翻译与英文匹配键 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
+| 员工手册、编号笔记和便签的英文正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
+| 主角心里话和流程提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
+| 开始页和介绍页 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
+| 结局与失败台词 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
+| 最终控制器选择前的文字 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
 
-只改中文时，修改 `StationLanguageCatalog.Chinese` 中对应项的中文值。改英文时，同步修改显示该句的源脚本及词典左侧的英文键，保持完全一致。句子使用整段匹配，空格、换行和标点也属于匹配内容。保留 `\n` 换行、`\f` 左右页分隔和富文本标签的用途。新增显示文字使用 `StationLocalization.Set` 接入语言绑定。
+只改中文时改翻译表右侧的中文值。改英文时，同时更新显示该句的源脚本和翻译表左侧的英文键。空格、标点和换行都参与匹配。手册的 `\n` 用于换行，`\f` 用于分开左右页。
 
-完成后在 Settings 中来回切换中文和英文，检查手册双页、其他纸张、心里话、菜单及结局的显示和排版。Windows 构建验证之外，Unity 编辑器可在进入值班、站立且关闭其他界面时按 **F11** 一键测试五机器人展示。
+改完后在 Settings 里来回切换中英文，检查手册、纸条、菜单和片尾。桌面编辑器进入值班后可按 **F11** 测试五个机器人在手册桌上的陈列。
 
-## 桌面版修复记录
+## 验证范围
 
-- `RobotDeskCollection` 复用导入的 GPU 网格，解决独立运行程序中复制不可读网格导致陈列机器人不可见的问题，并正确保留共享网格生命周期。
-- `OptionalPropInteraction` 自动发现道具时排除桌面陈列副本，防止再次收集。
-- `MonitorFault.shader` 将局部变量改为 `scanRow`，修复着色器编译兼容问题。
-- 该机器人修复与 2026-11-05 Windows 最终导出源文件对应。当时的构建成功，日志记录五个陈列对象均已启用。本次同步另复核现有五组规则测试。
+组报图 6–8 收录了 12 月 12 日的 Quest 真机画面。图 8 左侧为头显内的走廊暂停画面，右侧的气阀操作来自 Unity 移动端预览。三路监控轮流刷新，同一路画面两次更新至少间隔 99 毫秒。这是监控调度间隔，头显帧率尚未实测。
+
+Figures 6–8 include Quest captures from 12 December. Figure 8 pairs a headset capture of the pause menu with a Unity mobile preview of the valve panel. The 99 ms minimum interval applies to each monitor feed. Headset frame times were not measured.
 
 </details>
 

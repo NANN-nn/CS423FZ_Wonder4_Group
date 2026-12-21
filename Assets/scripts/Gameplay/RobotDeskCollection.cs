@@ -158,7 +158,18 @@ public sealed class RobotDeskCollection : MonoBehaviour
             || look != null && !look.InputEnabled) return;
         presentationQueued = false;
         presentationFinished = true;
-        StartCoroutine(ShowReward());
+        StartCoroutine(StationVr.Active ? PulseDesktopEyes() : ShowReward());
+    }
+
+    private IEnumerator PulseDesktopEyes()
+    {
+        // Leave the head pose under the user's control throughout the reward.
+        for (float elapsed = 0f; elapsed < 2.8f; elapsed += Time.unscaledDeltaTime)
+        {
+            SetEyes(.1f + 2.2f * Mathf.Sin(Mathf.PI * elapsed / 2.8f));
+            yield return null;
+        }
+        SetEyes(.8f);
     }
 
     private IEnumerator ShowReward()

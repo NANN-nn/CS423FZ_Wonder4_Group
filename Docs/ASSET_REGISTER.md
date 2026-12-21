@@ -41,14 +41,14 @@ Adding a later verified composer/source should update both this register and the
 
 ## Production credits
 
-**Gameplay and VR.** Wonder4 credits Sitong Wu with Unity gameplay programming and Quest adaptation. The team reports that the description of programming assistance in the [earlier delivery guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/001c6397f9eb1abbbbea7c72cd8942b577020ba3/Docs/DELIVERY_GUIDE.md#L69) was incorrect. This correction concerns the programming credit only.
+**Gameplay and VR.** Wonder4 credits Sitong Wu with Unity gameplay programming and Quest adaptation. The team reports that the description of programming assistance in the [earlier delivery guide](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/ab1b11865a5a14cd17fb8bde2baa19b3064b3151/Docs/DELIVERY_GUIDE.md#L69) was incorrect. This correction concerns the programming credit only.
 
-**[14] In-game ghost.** The three [ghost poses](../Assets/Resources/GhostShadow) match the files in the [lin437359-ux source inventory](https://github.com/lin437359-ux/nightfall-dev-notes/blob/fcba80a00261bc3adf7c2bc5325c47e119ef4e72/%E7%B4%A0%E6%9D%90%E6%B8%85%E5%8D%95.csv). The [delivery guide](DELIVERY_GUIDE.md#交付版本改动与素材边界) records their production method. `RenderedGhostBillboard` selects a pose for the shooting and approach sequences. The ending uses a separate mesh.
+**[14] In-game ghost.** The three [ghost poses](../Assets/Resources/GhostShadow) match the files in the [lin437359-ux source inventory](https://github.com/lin437359-ux/nightfall-dev-notes/blob/fcba80a00261bc3adf7c2bc5325c47e119ef4e72/%E7%B4%A0%E6%9D%90%E6%B8%85%E5%8D%95.csv). The source identifies the cutouts as AI-generated. `RenderedGhostBillboard` selects a pose for the shooting and approach sequences. The ending uses a separate mesh.
 
 **[21] Corridor photograph.** Wonder4 credits a team member with modelling and rendering the figure. The [original texture notes](../Assets/Resources/ZeroHourAssets/照片贴图生成说明.md) describe the image editing step. The material [M062](../Assets/Resources/ZeroHourAssets/Materials/M062.mat) uses `T007.png`.
 
 **分工与来源**
 
-- Wonder4 将 Unity 玩法编程及 Quest 适配署名为 Sitong Wu，并更正了[早期指南](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/001c6397f9eb1abbbbea7c72cd8942b577020ba3/Docs/DELIVERY_GUIDE.md#L69)中关于编程辅助的表述。
+- Wonder4 将 Unity 玩法编程及 Quest 适配署名为 Sitong Wu，并更正了[早期指南](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/ab1b11865a5a14cd17fb8bde2baa19b3064b3151/Docs/DELIVERY_GUIDE.md#L69)中关于编程辅助的表述。
 - 射击和逼近场景使用的三张鬼影贴图见原作者的[素材清单](https://github.com/lin437359-ux/nightfall-dev-notes/blob/fcba80a00261bc3adf7c2bc5325c47e119ef4e72/%E7%B4%A0%E6%9D%90%E6%B8%85%E5%8D%95.csv)。
 - 据小组说明，走廊照片中的人物建模和渲染由组员负责，贴图处理步骤见[原始说明](../Assets/Resources/ZeroHourAssets/照片贴图生成说明.md)。第三方资源沿用各自许可。

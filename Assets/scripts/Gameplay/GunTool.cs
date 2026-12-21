@@ -94,7 +94,7 @@ public class GunTool : MonoBehaviour
 
         Mouse mouse = Mouse.current;
         bool canFire = item.Owner.InputEnabled && MonitorViewManager.ActiveSession == null
-            && mouse != null;
+            && (StationVr.Active ? StationVr.AimAvailable && !StationVr.PointerOverUi : mouse != null);
         if (!canFire)
         {
             charging = false;
@@ -104,12 +104,12 @@ public class GunTool : MonoBehaviour
                 chargeGlow.enabled = false;
             }
         }
-        else if (mouse.leftButton.wasPressedThisFrame && Time.time >= nextShotTime)
+        else if ((StationVr.Active ? StationVr.UsePressed : mouse.leftButton.wasPressedThisFrame) && Time.time >= nextShotTime)
         {
             charging = true;
             chargeStartedAt = Time.time;
         }
-        else if (charging && mouse.leftButton.wasReleasedThisFrame)
+        else if (charging && (StationVr.Active ? StationVr.UseReleased : mouse.leftButton.wasReleasedThisFrame))
         {
             float heldSeconds = Time.time - chargeStartedAt;
             charging = false;
@@ -120,7 +120,7 @@ public class GunTool : MonoBehaviour
                 Fire();
             }
         }
-        else if (charging && !mouse.leftButton.isPressed)
+        else if (charging && !(StationVr.Active ? StationVr.UseHeld : mouse.leftButton.isPressed))
             charging = false;
 
         float charge = charging
@@ -135,8 +135,8 @@ public class GunTool : MonoBehaviour
             desiredRotation *= Quaternion.Euler(-6f, 0f, 0f);
         transform.localRotation = Quaternion.Slerp(transform.localRotation, desiredRotation,
             Mathf.Clamp01(Time.deltaTime * poseSpeed));
-        CenterVisibleGun(Vector3.Lerp(idlePoseOffset, aimPoseOffset, poseBlend)
-            + item.PickupPresentationOffset);
+        CenterVisibleGun(StationVr.Active ? Vector3.forward * .10f
+            : Vector3.Lerp(idlePoseOffset, aimPoseOffset, poseBlend) + item.PickupPresentationOffset);
         UpdateGlow(previewAimPose ? 1f : charge);
     }
 
@@ -174,7 +174,7 @@ public class GunTool : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (item == null || !item.IsHeld || item.Owner == null
+        if (StationVr.Active || item == null || !item.IsHeld || item.Owner == null
             || MonitorViewManager.ActiveSession != null)
         {
             RemoveOverlayCamera();
@@ -255,7 +255,7 @@ public class GunTool : MonoBehaviour
         else ShiftAudioDirector.PlayGunFallback();
         Camera camera = item.Owner.InteractionCamera;
         if (camera == null) return;
-        Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f));
+        Ray ray = StationVr.AimRay(camera);
         Vector3 endPoint = ray.GetPoint(range);
         RaycastHit[] hits = Physics.RaycastAll(ray, range, hitLayers, QueryTriggerInteraction.Collide);
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));

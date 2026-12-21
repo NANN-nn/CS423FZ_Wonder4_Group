@@ -261,7 +261,12 @@ public class OptionalPropActivities : MonoBehaviour
         noteBody.lineSpacing = noteRightBody.lineSpacing = 1.03f;
         noteRightBody.font = neatHandFont;
         noteRightBody.enabled = true;
-        StationLocalization.Set(noteBody, FormatHandbookPage(pages[0]));
+        string instructions = pages[0];
+        if (StationVr.Active)
+            instructions = instructions.Replace(
+                "WASD — Move\nMouse — Look around\nE — Interact or pick up\nQ — Put down held items\nLeft mouse — Use held equipment\nESC — Close notes or camera views; otherwise open the pause menu",
+                "Left stick — Move\nRight stick — Turn\nRight grip — Interact or pick up\nB — Put down held items\nRight trigger — Select or use equipment\nY — Close a view or pause");
+        StationLocalization.Set(noteBody, FormatHandbookPage(instructions));
         StationLocalization.Set(noteRightBody, pages.Length > 1 ? FormatHandbookPage(pages[1]) : string.Empty);
         if (handbookRightTitle == null)
         {
@@ -368,9 +373,10 @@ public class OptionalPropActivities : MonoBehaviour
     {
         if (toast != null && toast.enabled && Time.unscaledTime >= toastUntil) toast.enabled = false;
         if (notePanel != null && notePanel.activeSelf && (currentNote == null || !currentNote.isActiveAndEnabled)) { Restore(); return; }
-        if (currentNote == null || Time.frameCount == openedFrame || !Application.isFocused) return;
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame
-            || Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) CloseNote();
+        if (currentNote == null || Time.frameCount == openedFrame || !StationVr.InputFocused) return;
+        if (StationVr.Active ? StationVr.BackPressed
+            : Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame
+                || Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) CloseNote();
     }
     private void CloseNote()
     {

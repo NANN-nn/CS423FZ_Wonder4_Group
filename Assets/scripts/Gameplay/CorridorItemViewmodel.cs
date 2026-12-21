@@ -19,7 +19,7 @@ public class CorridorItemViewmodel : MonoBehaviour
 
     void LateUpdate()
     {
-        if (item == null || !item.IsHeld || item.Owner == null || MonitorViewManager.ActiveSession != null)
+        if (StationVr.Active || item == null || !item.IsHeld || item.Owner == null || MonitorViewManager.ActiveSession != null)
         {
             RemoveOverlay();
             return;

@@ -126,7 +126,8 @@ public class PickupItem : MonoBehaviour, IPlayerInteractable
         body.useGravity = false;
         foreach (Collider itemCollider in colliders) itemCollider.enabled = false;
         transform.SetParent(point, false);
-        transform.localPosition = heldLocalPosition + Vector3.up * heldVerticalOffset;
+        Vector3 gripOffset = StationVr.Active ? Vector3.forward * .08f : heldLocalPosition + Vector3.up * heldVerticalOffset;
+        transform.localPosition = gripOffset;
         transform.localRotation = Quaternion.Euler(heldLocalEulerAngles);
         transform.localScale = originalLocalScale * heldScaleMultiplier;
         // Imported models often have an off-centre pivot; place their visible bounds at the hand point.
@@ -144,7 +145,7 @@ public class PickupItem : MonoBehaviour, IPlayerInteractable
             else visibleBounds.Encapsulate(itemRenderer.bounds);
         }
         if (hasVisibleBounds)
-            transform.position += point.TransformPoint(heldLocalPosition + Vector3.up * heldVerticalOffset)
+            transform.position += point.TransformPoint(gripOffset)
                 - visibleBounds.center;
         settledHeldPosition = transform.localPosition;
         pickupStartedAt = Time.time;

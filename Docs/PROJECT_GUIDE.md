@@ -4,6 +4,8 @@ This guide describes the Unity environment, its source assets,
 and the contracts between gameplay systems. Start with the root README to run it.
 The production entry scene is `Assets/Resources/Scenes/first.unity`.
 
+For headset setup and controls, see the [VR guide](QUEST_STANDALONE.md).
+
 ## Runtime ownership
 
 | Concern | Main implementation | Contract |

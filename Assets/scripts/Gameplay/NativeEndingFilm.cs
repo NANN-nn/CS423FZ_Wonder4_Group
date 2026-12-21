@@ -58,6 +58,7 @@ public sealed class NativeEndingFilm : MonoBehaviour
         filmCamera.clearFlags = CameraClearFlags.SolidColor; filmCamera.backgroundColor = Color.black;
         filmCamera.cullingMask = 1 << FilmLayer; filmCamera.nearClipPlane = .025f; filmCamera.farClipPlane = 35;
         filmCamera.fieldOfView = 53; filmCamera.aspect = 16f / 9;
+        filmCamera.stereoTargetEye = StereoTargetEyeMask.None;
         filmCamera.allowHDR = true; filmCamera.allowMSAA = false;
         filmCamera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
         Texture = new RenderTexture(1344, 756, 24, RenderTextureFormat.ARGB32) { name = "Native ending live picture" };
