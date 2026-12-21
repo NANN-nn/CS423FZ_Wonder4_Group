@@ -80,8 +80,7 @@ Clone materials for runtime-only effects and restore original assignments on cle
 
 `ShiftEndingScreen` calls `NativeEndingFilm.Play` for both endings and the timeout.
 The camera films a separate stage with a mesh shadow, then the caption appears
-below the frame. Static AI-assisted artwork in `EndingArt` belongs to an earlier
-version. See the [asset register](ASSET_REGISTER.md#production-credits) for the
+below the frame. The old static result images have been removed from Resources. See the [asset register](ASSET_REGISTER.md#production-credits) for the
 origin of the in-game ghost poses and the [native UI notes](../NATIVE_UI_README.md)
 for the ending sequence.
 
@@ -136,3 +135,7 @@ $env:EOS_REPORT_CAPTURE_DIR = 'F:/Codex/ReportEvidence'
 Evidence images identify their capture method in `capture-manifest.txt`.
 Report figures must distinguish a Blender presentation render, a scene-camera
 capture and a reconstructed production UI state. Do not label them all as Play captures.
+
+## Capturing endings
+
+Run `NativeEndingValidation.RunBatch` in a separate Unity editor process with graphics enabled to capture the live ending sequences. It enters Play mode and writes the frames to `Library/EndOfShift/NativeEndingValidation/work`. The Edit-mode exporter `ReportEvidenceCapture.RunBatch` covers rooms and interface states only.

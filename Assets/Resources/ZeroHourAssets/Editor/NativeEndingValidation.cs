@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 [InitializeOnLoad]
 public static class NativeEndingValidation
 {
-    const string Output="F:/Codex/2026-10-29/原生结局镜头/work";
+    const string Output="Library/EndOfShift/NativeEndingValidation/work";
     const string Key="NativeEndingValidationRunning";
     static double deadline;
     static int start=-1, outcome, captured;

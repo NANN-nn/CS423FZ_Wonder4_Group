@@ -53,12 +53,12 @@ public static class ReportEvidenceCapture
             CaptureNotes();
             CapturePuzzles();
             CaptureRobots();
-            CaptureResults();
             File.WriteAllText(Path.Combine(Output, "capture-manifest.txt"),
                 "Production scene: Assets/Resources/Scenes/first.unity\n"
                 + "Room images: saved scene with normal incident visibility and runtime lighting.\n"
                 + "UI images: production UI builders with representative state, rendered in Edit mode.\n"
                 + "Robot image: production desktop placement and showcase camera pose.\n"
+                + "Ending frames: use NativeEndingValidation.RunBatch in Play mode.\n"
                 + "No scene or imported asset was saved or rewritten.\n");
             Debug.Log("Report evidence capture completed: " + Output);
         }
@@ -193,29 +193,6 @@ public static class ReportEvidenceCapture
             CaptureCamera(camera, "robot-reward.png");
         }
         finally { camera.transform.SetPositionAndRotation(savedPosition, savedRotation); camera.fieldOfView = savedFov; }
-    }
-
-    private static void CaptureResults()
-    {
-        var result = Root("Report Result Screen").AddComponent<ShiftEndingScreen>();
-        Call(result, "BuildUI");
-        var group = Field<CanvasGroup>(result, "group");
-        group.alpha = 1f;
-        RawImage art = Field<RawImage>(result, "endingImage");
-        art.gameObject.SetActive(true);
-        Field<Image>(result, "failureCard").gameObject.SetActive(false);
-        Call(result, "PositionCaptions", true);
-        string[] paths = { "DataTransmitted", "FacilitySealed", "ShiftFailed-v1" };
-        string[] titles = { "DATA TRANSMITTED", "FACILITY SEALED", "SHIFT FAILED" };
-        string[] captions = { "The truth got out. So might the anomaly.", "Outside is safe. You're locked in with it.", "You didn't finish your shift." };
-        Canvas canvas = result.GetComponentInChildren<Canvas>(true);
-        for (int i = 0; i < paths.Length; i++)
-        {
-            art.texture = Resources.Load<Texture2D>("EndingArt/" + paths[i]);
-            StationLocalization.Set(Field<TextMeshProUGUI>(result, "titleText"), titles[i]);
-            StationLocalization.Set(Field<TextMeshProUGUI>(result, "descriptionText"), captions[i]);
-            CaptureCanvas(canvas, "result-" + (i + 1) + ".png");
-        }
     }
 
     private static void CaptureCanvas(Canvas canvas, string file)

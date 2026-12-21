@@ -10,12 +10,12 @@ It records known origins; it does not assign unverified authorship to supplied f
 | Reference photographs | `ArtSource/Props_v1/Textures/CAM_*_Normal.png` | Saved Unity normal-state camera captures; static textures on wall props. |
 | Ghost sources | `ArtSource/GhostSpirit/Ghost Spirit Shader.blend`, `render_frames.py`; `Resources/GhostSpirit`, `Resources/GhostShadow` | Supplied Blender source plus rendered frames; current runtime uses shadow pose cutouts. No public origin URL is recorded for the supplied Blender file. |
 | Menu and UI | `NativeMenuAtmosphere`, `NativeInterfaceParts`, `NativePanelGraphic`, `NativePaperGraphic`, `PuzzlePanelSkin` | Current delivery uses a live control-room camera and native geometry for panels, buttons and paper. Replaced PauseUI/FinalChoiceUI/NoteUI images are archived locally outside Assets. Old StartMenu/PuzzleUI images remain as unused historical assets. |
-| Result presentation | `NativeEndingFilm`, `NativeShadowActor`, `ShiftEndingScreen` | Real-time scene films with a procedural mesh shadow. Old AI result images in `Resources/EndingArt` remain unused historical assets. |
+| Result presentation | `NativeEndingFilm`, `NativeShadowActor`, `ShiftEndingScreen` | Real-time scene films with a procedural mesh shadow. The three legacy result images have been removed from Resources. |
 | README screenshots | `Docs/media` | Actual Unity captures of the delivery version, copied from local QA outputs. No new AI illustrations were generated for the README. |
 | Background music and environment recordings | `Resources/Monitor/Audio/Music/MUS_*.ogg`, `Enviroment/ENV_*.ogg` | Existing project audio. Active bed: `MUS_Explore.ogg`. No composer or public source URL is stored in the current source ledger. |
 | User-supplied clips | `Player_04_UserMusic.wav`, `SFX_AnomalyAlarm_User.wav`, `SFX_MusicButton_User.wav` | Supplied as `10月15日.wav`, `10月12日.wav`, `10月12日(1).wav`; see `ArtSource/AUDIO_SOURCES.md`. |
 | Interaction recordings | `SFX_FoodChew_CC0.mp3`, `SFX_DrinkSip_CC0.mp3`, `SFX_GhostHit_CC0.mp3` | Freesound source pages linked below; project records identify these as CC0 recordings. |
-| Generated sounds | `ShiftInteractionSounds.cs`, `ArtSource/Audio/*.py` | Runtime tones/impacts, tension bed, leak loop, player sketches and final flicker; retain generation scripts. |
+| Generated sounds | `ShiftInteractionSounds.cs`, `ArtSource/Audio/*.py` | Runtime tones/impacts, tension bed, leak loop and final flicker. Optional music sketches stay outside Resources. |
 | Fonts | `Resources/StartMenu/Fonts`, `Resources/NoteFonts`, `Resources/Localization` | Rajdhani, Patrick Hand, Kalam and Noto Sans SC; retain the bundled OFL files and font-source notes. |
 | Runtime code and engine packages | `Assets/scripts`, `Packages/manifest.json`, `packages-lock.json` | Project gameplay implementation and versioned Unity package dependencies; engine/package API documentation below. |
 

@@ -4,9 +4,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class ShortMusicPlayer : MonoBehaviour, IPlayerInteractable
 {
-    public enum PreviewTrack { QuietBreak_Piano, LittleWaltz_Pluck, LateCoffee_Rhodes }
-    [SerializeField] private PreviewTrack previewTrack;
-    [Tooltip("Assign the short music clip here when it is ready.")]
+    [Tooltip("Optional override for the desk track. Leave empty to use Player_04_UserMusic.")]
     [SerializeField] private AudioClip musicClip;
     [SerializeField, Range(0f, 1f)] private float volume = 0.75f;
     [SerializeField, Min(1f)] private float audibleDistance = 7f;
@@ -80,16 +78,13 @@ public class ShortMusicPlayer : MonoBehaviour, IPlayerInteractable
             return;
         }
 
-        string[] previews = { "Player_01_QuietBreak_Piano", "Player_02_LittleWaltz_Pluck", "Player_03_LateCoffee_Rhodes" };
-        AudioClip selected = musicClip != null ? musicClip
-            : Resources.Load<AudioClip>("Monitor/Audio/Music/" + previews[(int)previewTrack]);
-        if (selected == null)
+        if (musicClip == null)
         {
             Debug.Log("[Music player] Assign a short AudioClip to Short Music Player in the Inspector.", this);
             return;
         }
 
-        audioSource.clip = selected;
+        audioSource.clip = musicClip;
         audioSource.volume = volume;
         audioSource.maxDistance = audibleDistance;
         audioSource.Play();
