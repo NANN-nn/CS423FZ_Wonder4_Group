@@ -1,8 +1,10 @@
 # End of Shift project guide
 
-This guide describes the maintained desktop virtual environment, its source assets,
+This guide describes the Unity environment, its source assets,
 and the contracts between gameplay systems. Start with the root README to run it.
 The production entry scene is `Assets/Resources/Scenes/first.unity`.
+
+For headset setup and controls, see the [VR guide](QUEST_STANDALONE.md).
 
 ## Runtime ownership
 
@@ -20,7 +22,7 @@ The production entry scene is `Assets/Resources/Scenes/first.unity`.
 | Optional activities | `OptionalPropInteraction`, `OptionalPropActivities`, `RobotDeskCollection` | Reading, consumption and collection have separate presentation states. |
 | Language | `StationLocalization`, `StationLanguageCatalog` | Bind an English source string once; restore the original font on language changes. |
 | Audio | `ShiftAudioDirector`, `ShiftInteractionSounds`, `ShortMusicPlayer` | One-shot alarm, growing tension, world-space player music and interaction feedback are distinct. |
-| Ending | `FinalMonitorEvent`, `FinalChoiceTerminal`, `ShiftEndingScreen` | Complete incidents, unlock the terminal, select a consequence, show static art and caption. |
+| Ending | `FinalMonitorEvent`, `FinalChoiceTerminal`, `ShiftEndingScreen` | Complete incidents, unlock the terminal, select a consequence, play the real-time scene and reveal its caption. |
 
 ## Event boundaries
 
@@ -78,10 +80,12 @@ practical lights. Brightness communicates device state. Lamp glass and local lig
 follow the station power state together; frames do not receive the glass emission.
 Clone materials for runtime-only effects and restore original assignments on cleanup.
 
-The active result presentation uses static images in `EndingArt`, a black
-background and captions underneath. AI ending/failure videos are not part of this
-presentation. Static AI-assisted menu, UI and ending artwork remains a separate
-asset category and is documented in the source register.
+`ShiftEndingScreen` calls `NativeEndingFilm.Play` for both endings and the timeout.
+The camera films a separate stage with a mesh shadow, then the caption appears
+below the frame. Static AI-assisted artwork in `EndingArt` belongs to an earlier
+version. See the [asset register](ASSET_REGISTER.md#production-credits) for the
+origin of the in-game ghost poses and the [native UI notes](../NATIVE_UI_README.md)
+for the ending sequence.
 
 Audio provenance is in `ArtSource/AUDIO_SOURCES.md`. `MUS_Explore.ogg` is the active
 shared menu/gameplay bed. The optional player's current clip is

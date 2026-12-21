@@ -1,16 +1,52 @@
-# 《夜尽之前》 · Quest 独立版交付
+<div align="center">
 
-组员直接从这里开始。**头显版以 `quest-standalone` 分支为准**。安装包、预览和可选的 Windows 版本统一放在 [GitHub Release](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)。
+# 夜尽之前
+### END OF SHIFT
 
-| 想做什么 | 选哪个文件或分支 |
-| --- | --- |
-| 在 Quest 3／3S 上玩 | 下载 `EndOfShift-Quest.apk`。安装完成后可以拔线，在头显里独立运行 |
-| 在 Windows 上试玩 | 解压 `EndOfShift-Windows-PCVR.zip`，打开 `EndOfShift.exe` |
-| 在 Windows 上测试原来的串流模式 | 先进入 Quest Link，再运行 Windows 包里的 `Play-VR.cmd`。对应源代码分支为 [`quest-vr`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr) |
-| 修改独立版的文字、场景或玩法 | 从 [`quest-standalone`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-standalone) 创建自己的分支。改完请把 PR 提回 `quest-standalone` |
-| 查阅原有桌面交付 | [`final-delivery-native-ui`](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui) |
+**监控里一切正常。直到你再看一眼。**
 
-## 安装到 Quest 3／3S
+*Everything looks normal. Until you look again.*
+
+![Unity](https://img.shields.io/badge/Unity-6000.4.10f1-202b33?logo=unity&logoColor=white)
+![Genre](https://img.shields.io/badge/First_Person-Horror_%26_Puzzles-425e69)
+![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
+
+**CS423 · Wonder4** · Quest 3 / 3S 独立版 · Standalone
+
+[下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0) · [启动 / Start](#开始体验--get-started) · [操作 / Controls](#操作--controls) · [中文介绍](#中文介绍) · [English](#english)
+
+![控制室实机画面 · In-game control room](Docs/media/control-room.png)
+
+</div>
+
+## 开始体验 / Get started
+
+[Quest 独立版安装与构建 / Quest setup](Docs/QUEST_STANDALONE.md) · [下载 / Downloads](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0)
+
+头显独立运行。将 `EndOfShift-Quest.apk` 安装到已开启开发者模式的头显，在应用库的「未知来源」中打开 **End of Shift**。
+
+Enable developer mode on a Quest 3 or 3S, then install the APK with Meta Quest Developer Hub or ADB. Open **End of Shift** under **Unknown Sources**. You can disconnect the USB cable after installation.
+
+[项目总览 / Project overview](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/main) · [Windows 串流版 · PC VR](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/quest-vr) · [Windows 桌面版 · Desktop](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/tree/final-delivery-native-ui)
+
+### Unity 项目 / Unity project
+
+用 Git LFS 克隆 `quest-standalone`。课程压缩包里的统一工程位于 `EndOfShift-Unity`。
+
+Clone `quest-standalone` with Git LFS. The course archive contains the combined project in `EndOfShift-Unity`.
+
+```bash
+git lfs install
+git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
+cd End-of-Shift-Quest
+git lfs pull
+```
+
+在 Unity Hub 中使用 **6000.4.10f1**。打开 `Assets/Resources/Scenes/first.unity` 并点击 **Play**。选择 **START → CONTINUE**，阅读手册后坐到监控前。
+
+Open the project in Unity **6000.4.10f1**, load `Assets/Resources/Scenes/first.unity` and press **Play**. Choose **START → CONTINUE**, read the handbook, then sit at the monitors. Switch languages in **Settings → Language**.
+
+### 安装到 Quest 3／3S
 
 1. 为头显开启开发者模式，用 USB 数据线接到电脑，在头显里允许 USB 调试。[Meta 官方步骤](https://developers.meta.com/vr/documentation/android-apps/enable-developer-mode/)
 2. 在 APK 所在目录运行下面两行。第一行列出设备，显示 `device` 后再执行第二行。也可以用 Meta Quest Developer Hub 安装同一个 APK。
@@ -26,68 +62,36 @@
 
 ![独立版气阀与手柄射线的 Unity 移动端画质预览](Docs/media/quest-standalone-preview.png)
 
-## 打开 Unity 工程
+在 Unity Hub 安装 Android Build Support、SDK & NDK Tools 和 OpenJDK 后可以重新构建 APK。
 
-用 Git 和 Git LFS 获取完整工程。仓库里的场景、模型、材质和音频都会随工程拉取。
+Choose Android Build Support, SDK & NDK Tools and OpenJDK in Unity Hub to rebuild the APK. For a desktop preview, open the scene in Unity and press Play.
 
-```bash
-git lfs install
-git clone --branch quest-standalone --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Quest
-cd End-of-Shift-Quest
-git lfs pull
-```
+## 操作 / Controls
 
-使用 Unity **6000.4.10f1** 打开项目。主场景是 `Assets/Resources/Scenes/first.unity`。在编辑器里可以先用桌面操作检查排版和流程。要重新出 Quest APK，请安装 Unity Hub 的 Android Build Support、SDK & NDK Tools 和 OpenJDK，然后按 [独立版构建说明](Docs/QUEST_STANDALONE.md) 导出。
+### Quest 手柄 / Quest controllers
 
-## 修改游戏中英文
-
-| 内容 | 文件 |
+| 输入 / Input | 操作 / Action |
 | --- | --- |
-| 中文翻译与英文匹配键 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
-| 员工手册、编号笔记和便签的英文正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
-| 主角心里话和流程提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
-| 开始页和介绍页 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
-| 结局与失败台词 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
-| 最终控制器选择前的文字 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+| 左摇杆 / Left stick | 移动，按下重新居中。Move and press to recenter. |
+| 右摇杆 / Right stick | 左右转向，每次 30°。Snap turn by 30°. |
+| 右握键 / Right grip | 拿取物品或操作设备。Pick up an object or interact. |
+| 右扳机 / Right trigger | 点击面板或使用工具。Select a control or use a tool. |
+| B / Y | B 放下，Y 返回或暂停。B drops an item. Y goes back or pauses. |
 
-只改中文时改翻译表右侧的中文值。改英文时，同时更新显示该句的源脚本和翻译表左侧的英文键。空格、标点和换行都参与匹配。手册的 `\n` 用于换行，`\f` 用于分开左右页。
+### 键盘与鼠标 / Keyboard and mouse
 
-改完后在 Settings 里来回切换中英文，检查手册、纸条、菜单和片尾。桌面编辑器进入值班后可按 **F11** 测试五个机器人在手册桌上的陈列。
+| 输入 / Input | 操作 | Action |
+| :--- | :--- | :--- |
+| **W A S D** | 移动 | Move |
+| **鼠标 / Mouse** | 观察 | Look around |
+| **E** | 交互、拿取、阅读 | Interact, pick up, read |
+| **Q** | 放下手持物品 | Put down held items |
+| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment or select a control |
+| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
+| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close the current view or pause |
 
-## 验证范围
-
-组报图 6–8 收录了 12 月 12 日的 Quest 真机画面。图 8 左侧为头显内的走廊暂停画面，右侧的气阀操作来自 Unity 移动端预览。三路监控轮流刷新，同一路画面两次更新至少间隔 99 毫秒。这是监控调度间隔，头显帧率尚未实测。
-
-Figures 6–8 include Quest captures from 12 December. Figure 8 pairs a headset capture of the pause menu with a Unity mobile preview of the valve panel. The 99 ms minimum interval applies to each monitor feed. Headset frame times were not measured.
-
-## English quick start
-
-Download `EndOfShift-Quest.apk` from the [release](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/releases/tag/quest-standalone-v0.1.0), install it on a Quest 3 or 3S using Developer Mode and ADB, then launch **End of Shift** from **Unknown Sources**. The headset runs the game independently after installation.
-
-For Unity edits, clone `quest-standalone` with Git LFS and open `Assets/Resources/Scenes/first.unity` in Unity 6000.4.10f1. For English text changes, update the source string and its matching key in `StationLanguageCatalog.cs`. Check both languages in Settings before opening a PR.
-
----
-
-
-<div align="center">
-
-# 夜尽之前
-### END OF SHIFT
-
-**监控里一切正常。直到你再看一眼。**
-
-*Everything looks normal. Until you look again.*
-
-![Unity](https://img.shields.io/badge/Unity-6000.4.10f1-202b33?logo=unity&logoColor=white)
-![Genre](https://img.shields.io/badge/First_Person-Horror_%26_Puzzles-425e69)
-![Language](https://img.shields.io/badge/Language-中文%20%2F%20English-536d64)
-![Delivery](https://img.shields.io/badge/Version-Final_Delivery-8b7050)
-
-[中文介绍](#中文介绍) · [English](#english) · [桌面版开始体验 / Desktop quick start](#桌面版开始体验--desktop-quick-start) · [操作 / Controls](#操作--controls)
-
-![控制室实机画面 · In-game control room](Docs/media/control-room.png)
-
-</div>
+气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。
+During gas and breaker puzzles, ESC opens pause. Resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
 
 ## 中文介绍
 
@@ -194,60 +198,33 @@ Once the incidents are resolved, the final controller unlocks. Your choice leads
 
 </details>
 
-## 桌面版开始体验 / Desktop quick start
-
-桌面键鼠版的原始交付分支为 `final-delivery-native-ui`。
-
-The original keyboard-and-mouse delivery is on `final-delivery-native-ui`.
-
-**Unity:** `6000.4.10f1` · **输入 / Input:** 键盘与鼠标 / Keyboard and mouse
-
-以下步骤用于从 Unity 编辑器运行桌面版。
-
-Follow these steps to run the desktop version in the Unity Editor.
-
-### 1 · 下载 / Clone
-
-安装 Git 与 Git LFS，然后执行。部分 Blender 源文件使用 LFS，推荐克隆获取完整文件。  
-Install Git and Git LFS, then run the following. Some Blender sources use LFS; cloning retrieves the complete files.
-
-```bash
-git lfs install
-git clone --branch final-delivery-native-ui --single-branch https://github.com/NANN-nn/CS423FZ_Wonder4_Group.git End-of-Shift-Final
-cd End-of-Shift-Final
-git lfs pull
-```
-
-### 2 · 打开 / Open
-
-1. Unity Hub 安装 **6000.4.10f1**。  
-   Install **Unity 6000.4.10f1** through Unity Hub.
-2. **添加 → 从磁盘添加项目**，选择 `End-of-Shift-Final` 文件夹。  
-   Choose **Add → Add project from disk**, then select `End-of-Shift-Final`.
-3. 等待导入与编译完成，打开 **`Assets/Resources/Scenes/first.unity`**。  
-   Wait for imports and compilation, then open **`Assets/Resources/Scenes/first.unity`**.
-4. 点击 **▶ Play → START → CONTINUE**，从桌上的员工手册开始。  
-   Click **▶ Play → START → CONTINUE**. Begin with the handbook on the desk.
-
-开始页 **Settings → Language** 可切换中英文，设置会自动保存。  
-Switch between English and Simplified Chinese in **Settings → Language**. Your preference is saved.
-
-## 操作 / Controls
-
-| 输入 / Input | 操作 | Action |
-| :--- | :--- | :--- |
-| **W A S D** | 移动 | Move |
-| **鼠标 / Mouse** | 观察 | Look around |
-| **E** | 交互、拿取、阅读 | Interact, pick up, read |
-| **Q** | 放下手持物品 | Put down held items |
-| **鼠标左键 / Left click** | 使用枪、探测器，点击界面 | Use equipment; operate UI |
-| **监控箭头 / Monitor arrows** | 切换监控 | Switch camera feeds |
-| **ESC** | 关闭阅读与监控界面，或打开暂停 | Close reading/camera views; otherwise pause |
-
-气阀、电闸解谜中的 ESC 打开暂停，继续后回到当前解谜。暂停页侧边箭头切换音量页；笔记下方也有返回按钮。  
-During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle. Side arrows switch to audio settings. Notes also have a back button below the page.
-
 ## 项目文档 / Documentation
+
+<details>
+<summary>中英文文案和验证记录 / Localization and test notes</summary>
+
+## 修改游戏中英文
+
+| 内容 | 文件 |
+| --- | --- |
+| 中文翻译与英文匹配键 | [StationLanguageCatalog.cs](Assets/scripts/Gameplay/StationLanguageCatalog.cs) |
+| 员工手册、编号笔记和便签的英文正文 | [OptionalPropInteraction.cs](Assets/scripts/Gameplay/OptionalPropInteraction.cs) |
+| 主角心里话和流程提示 | [StationObjectiveAndPauseUI.cs](Assets/scripts/Gameplay/StationObjectiveAndPauseUI.cs) |
+| 开始页和介绍页 | [ShiftStartMenu.cs](Assets/scripts/Gameplay/ShiftStartMenu.cs) |
+| 结局与失败台词 | [ShiftEndingScreen.cs](Assets/scripts/Gameplay/ShiftEndingScreen.cs) |
+| 最终控制器选择前的文字 | [FinalChoiceTerminal.cs](Assets/scripts/Gameplay/FinalChoiceTerminal.cs) |
+
+只改中文时改翻译表右侧的中文值。改英文时，同时更新显示该句的源脚本和翻译表左侧的英文键。空格、标点和换行都参与匹配。手册的 `\n` 用于换行，`\f` 用于分开左右页。
+
+改完后在 Settings 里来回切换中英文，检查手册、纸条、菜单和片尾。桌面编辑器进入值班后可按 **F11** 测试五个机器人在手册桌上的陈列。
+
+## 验证范围
+
+组报图 6–8 收录了 12 月 12 日的 Quest 真机画面。图 8 左侧为头显内的走廊暂停画面，右侧的气阀操作来自 Unity 移动端预览。三路监控轮流刷新，同一路画面两次更新至少间隔 99 毫秒。这是监控调度间隔，头显帧率尚未实测。
+
+Figures 6–8 include Quest captures from 12 December. Figure 8 pairs a headset capture of the pause menu with a Unity mobile preview of the valve panel. The 99 ms minimum interval applies to each monitor feed. Headset frame times were not measured.
+
+</details>
 
 | 文档 / Path | 内容 / Contents |
 | :--- | :--- |
@@ -264,7 +241,7 @@ During gas and breaker puzzles, ESC opens pause; resuming returns to the puzzle.
 
 Unity draws the panels and handbook and renders the opening and endings in real time. The in-game shadow cycles through three poses.
 
-[素材与制作记录 / Production credits](https://github.com/NANN-nn/CS423FZ_Wonder4_Group/blob/quest-standalone/Docs/ASSET_REGISTER.md#production-credits)
+[素材与制作记录 / Production credits](Docs/ASSET_REGISTER.md#production-credits)
 
 ---
 
